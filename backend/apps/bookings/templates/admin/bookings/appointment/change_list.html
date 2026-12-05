@@ -1,0 +1,16 @@
+{% extends "admin/change_list.html" %}
+{% load appointment_jalali %}
+
+{% block date_hierarchy %}
+  {% if cl.date_hierarchy %}
+    {% jalali_date_hierarchy cl as date_hierarchy %}
+    {% if date_hierarchy.show %}
+      <nav class="toplinks">
+        {% if date_hierarchy.back %}<a href="{{ date_hierarchy.back.link }}" class="date-back">&lsaquo; {{ date_hierarchy.back.title }}</a>{% endif %}
+        {% for choice in date_hierarchy.choices %}
+          {% if choice.link %}<a href="{{ choice.link }}">{{ choice.title }}</a>{% else %}{{ choice.title }}{% endif %}
+        {% endfor %}
+      </nav>
+    {% endif %}
+  {% endif %}
+{% endblock %}
