@@ -267,7 +267,6 @@
   }
   function closeMobileMenu() {
     $('#sidebar').classList.remove('open');
-    $('#mobile-overlay')?.remove();
     const trigger = $('#mobile-menu');
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-label', 'باز کردن منو');
@@ -278,12 +277,6 @@
     const trigger = $('#mobile-menu');
     trigger.setAttribute('aria-expanded', 'true');
     trigger.setAttribute('aria-label', 'بستن منو');
-    if (!$('#mobile-overlay')) {
-      const overlay = document.createElement('div');
-      overlay.className = 'mobile-overlay'; overlay.id = 'mobile-overlay';
-      overlay.addEventListener('click', closeMobileMenu);
-      document.body.append(overlay);
-    }
   }
   $('#sidebar-logout').addEventListener('click', logout); $('#mobile-logout').addEventListener('click', logout);
   $('#mobile-menu').addEventListener('click', () => {
@@ -291,6 +284,12 @@
     else openMobileMenu();
   });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMobileMenu(); });
+  document.addEventListener('click', (event) => {
+    const sidebar = $('#sidebar');
+    const trigger = $('#mobile-menu');
+    if (sidebar.classList.contains('open') && !sidebar.contains(event.target) && !trigger.contains(event.target)) closeMobileMenu();
+  });
+  $('#sidebar').querySelectorAll('[data-page]').forEach(link => link.addEventListener('click', closeMobileMenu));
   $('#notifications-btn').addEventListener('click', () => $('#notification-popover').classList.toggle('hidden'));
   document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeModals(); closeMobileMenu(); } });
 
