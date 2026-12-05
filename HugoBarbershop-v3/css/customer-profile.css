@@ -183,3 +183,117 @@
   }
 }
 @media(prefers-reduced-motion:reduce){.booking-menu-cta{transition:none}}
+
+/* Match the main Hugo website brand typography and responsive sizing. */
+.hugo-site-header .site-header-brand {
+  display: inline-flex !important;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+  font-family: "Switzer", "Pinar", sans-serif !important;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: .01em;
+  line-height: 1;
+  white-space: nowrap;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@media (max-width: 760px) {
+  .hugo-site-header .site-header-brand {
+    font-size: 17px !important;
+    font-weight: 600;
+    letter-spacing: .045em;
+  }
+}
+@media (max-width: 600px) {
+  .hugo-site-header .site-header-brand {
+    font-size: 15px !important;
+  }
+}
+
+/* Booking action follows the exact main-site mobile menu CTA treatment. */
+.booking-menu-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 20px 0 14px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.booking-menu-cta:hover,
+.booking-menu-cta:focus-visible {
+  opacity: .88;
+  transform: translateY(-1px);
+}
+
+/* Main-site footer wordmark and social row. */
+.footer-wordmark {
+  width: 100%;
+  overflow: hidden;
+  padding: 10px 0 22px;
+  color: #3a3a3a;
+  text-align: center;
+  white-space: nowrap;
+  font-family: "Switzer", sans-serif;
+  font-size: clamp(42px, 13.5vw, 160px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.footer-socials a {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  color: #aaa;
+  transition: transform .22s ease, color .22s ease, border-color .22s ease, background .22s ease;
+}
+.footer-socials a:hover {
+  transform: translateY(-3px);
+  color: #fff;
+  border-color: #ffffff78;
+  background: #ffffff12;
+}
+.footer-socials svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+@media (max-width: 760px) {
+  .footer-wordmark {
+    padding: 8px 0 18px;
+    font-size: clamp(38px, 12.5vw, 72px);
+  }
+  .footer-bottom {
+    gap: 13px;
+  }
+  .footer-socials {
+    order: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .booking-menu-cta,
+  .footer-socials a {
+    transition: none;
+  }
+}
