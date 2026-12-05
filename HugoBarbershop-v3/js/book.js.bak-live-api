@@ -1,0 +1,56 @@
+/* Hugo Barbershop — booking page: choose service / barber / date / time, live summary, URL preselect */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const fa = v => String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const CUTS = { 'low-taper': 'لو تیپر', 'textured-crop': 'تکسچرد کراپ', 'skin-fade': 'اسکین فید', 'modern-mullet': 'ماللت مدرن' };
+  const state = { service: null, barber: null, date: null, time: null, cut: null };
+  const sum = k => $(`[data-sum="${k}"]`);
+
+  // next 6 open days (studio is closed on Sunday)
+  const dateBox = $('[data-group="date"]');
+  const days = [];
+  for (let d = new Date(); days.length < 6; d.setDate(d.getDate() + 1)) {
+    if (d.getDay() !== 0) days.push(new Date(d));
+  }
+  dateBox.innerHTML = days.map((d, i) => {
+    const wd = d.toLocaleDateString('fa-IR', { weekday: 'long' });
+    return `<button class="opt opt--date" type="button" aria-pressed="false" data-date="${i}"><small>${wd}</small><strong>${fa(d.getDate())}</strong></button>`;
+  }).join('');
+
+  const render = () => {
+    $$('[data-group] .opt').forEach(b => {
+      const g = b.closest('[data-group]').dataset.group;
+      const key = g === 'service' || g === 'barber' ? b.dataset.key : g === 'date' ? b.dataset.date : b.dataset.time;
+      b.setAttribute('aria-pressed', String(state[g] === key));
+    });
+    const s = $(`[data-group="service"] [data-key="${state.service}"]`);
+    const b = $(`[data-group="barber"] [data-key="${state.barber}"]`);
+    sum('service').textContent = s ? s.dataset.name + (state.cut && CUTS[state.cut] ? ' / ' + CUTS[state.cut] : '') : '—';
+    sum('barber').textContent = b ? b.dataset.name : '—';
+    sum('dur').textContent = s ? fa(s.dataset.dur) + ' دقیقه' : '—';
+    sum('price').textContent = s ? '€' + fa(s.dataset.price) : '—';
+    const dd = state.date !== null ? days[state.date] : null;
+    sum('when').textContent = dd ? dd.toLocaleDateString('fa-IR', { weekday: 'long' }) + ' ' + fa(dd.getDate()) + (state.time ? ' — ' + fa(state.time) : '') : '—';
+    const done = 1 + (state.barber ? 1 : 0) + (state.date !== null ? 1 : 0) + (state.time ? 1 : 0) + (state.date !== null && state.time ? 1 : 0);
+    $$('[data-bar] i').forEach((i, k) => i.classList.toggle('on', k < done));
+  };
+
+  $$('[data-group]').forEach(group => group.addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const g = group.dataset.group;
+    state[g] = g === 'service' || g === 'barber' ? b.dataset.key : g === 'date' ? b.dataset.date : b.dataset.time;
+    if (g === 'service') state.cut = null; // a manual choice drops the cut preselected from the URL
+    render();
+  }));
+
+  // preselect from the URL: ?service=fade&barber=marko&cut=skin-fade
+  const q = new URLSearchParams(location.search);
+  state.service = $(`[data-group="service"] [data-key="${q.get('service')}"]`) ? q.get('service') : 'signature-cut';
+  state.barber = $(`[data-group="barber"] [data-key="${q.get('barber')}"]`) ? q.get('barber') : 'any';
+  state.cut = q.get('cut');
+  render();
+
+  // booking links stay inert until the real booking URL is set in the HTML
+  $$('[data-booking]').forEach(a => a.addEventListener('click', e => { if (a.getAttribute('href') === '#') e.preventDefault(); }));
+})();

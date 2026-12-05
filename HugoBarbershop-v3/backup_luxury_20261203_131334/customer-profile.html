@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پروفایل من — Hugo Barbershop</title>
+<meta name="description" content="پنل مشتری Hugo Barbershop">
+<meta name="requires-auth" content="1">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/profile.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="">
+<nav class="nav" aria-label="منوی اصلی">
+  <a class="brand" href="index.html" aria-label="Hugo Barbershop"><img src="images/logo.jpg" alt=""><b>HUGO</b></a>
+  <div class="nav__links"><a href="cuts.html">فهرست</a><a href="services.html">خدمات</a><a href="barbers.html">آرایشگران</a><a href="studio.html">استودیو</a></div>
+  <div class="nav__end"><div class="header-actions"><button class="icon-button notification-button" type="button" aria-label="اعلان‌ها" aria-expanded="false" aria-controls="notification-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i></button><div class="notification-panel" id="notification-panel" hidden>در حال حاضر اعلان جدیدی ندارید.</div></div><a class="nav__hint" href="customer-profile.html">حساب من</a><a class="nav__hint nav__hint--long" href="book.html">صندلی بعدی / بررسی زمان‌ها</a><a class="btn" href="book.html">رزرو ←</a>
+    <button class="burger" aria-label="منو" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
+</nav>
+<div class="menu" id="menu"><ol><li><a href="index.html"><span>۰۱</span>خانه</a></li><li><a href="cuts.html"><span>۰۲</span>فهرست</a></li><li><a href="services.html"><span>۰۳</span>خدمات</a></li><li><a href="barbers.html"><span>۰۴</span>آرایشگران</a></li><li><a href="studio.html"><span>۰۵</span>استودیو</a></li><li><a href="book.html"><span>۰۶</span>رزرو</a></li><li><a href="customer-profile.html"><span>۰۷</span>حساب من</a></li></ol>
+  <div class="menu__meta"><span>وضعیت سیستم / باز</span><span>صندلی بعدی / رزرو آنلاین</span></div></div>
+<nav class="account-mobile-nav" aria-label="بخش‌های حساب کاربری">
+  <a href="#overview" class="is-active" aria-current="page"><span aria-hidden="true">⌂</span>داشبورد</a>
+  <a href="#upcoming"><span aria-hidden="true">▦</span>نوبت‌ها</a>
+  <a href="#wallet"><span aria-hidden="true">◈</span>کیف پول</a>
+  <a href="#history"><span aria-hidden="true">◷</span>تاریخچه</a>
+  <a href="#account-settings"><span aria-hidden="true">♙</span>پروفایل</a>
+</nav>
+<div class="page-shell">
+    <aside class="account-sidebar" aria-label="منوی حساب کاربری">
+      <div class="sidebar-user"><img src="images/profile/client.jpg" alt="تصویر پروفایل مشتری"><div><strong data-user-name>مشتری هوگو</strong><span>حساب مشتری</span></div></div>
+      <nav class="account-nav">
+        <a class="active" href="#overview"><span class="nav-icon">⌂</span>داشبورد من</a>
+        <a href="#upcoming"><span class="nav-icon">▦</span>نوبت‌های من</a>
+        <a href="#history"><span class="nav-icon">◷</span>تاریخچه خدمات</a>
+        <a href="#wallet"><span class="nav-icon">☆</span>کیف پول</a>
+        <a href="#account-settings"><span class="nav-icon">♙</span>اطلاعات حساب</a>
+      </nav>
+      <a class="sidebar-support" href="mailto:info@hugobarbershop.example">پشتیبانی و راهنمایی <span>↗</span></a>
+      <button class="logout-link" type="button" data-logout>خروج از حساب <span>↪</span></button>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <section class="welcome-panel">
+        <div class="welcome-copy"><div class="welcome-avatar"><img src="images/profile/client.jpg" alt="تصویر پروفایل مشتری"><button type="button" data-edit-profile aria-label="ویرایش پروفایل">✎</button></div><span class="eyebrow">حساب کاربری شما</span><h1>خوش برگشتی، <b data-user-name>مشتری هوگو</b></h1><p>همیشه استایل بهتر، با Hugo Barbershop</p></div>
+        <div class="welcome-image" role="img" aria-label="خدمات اصلاح و پیرایش در آرایشگاه"></div>
+      </section>
+
+      <section class="profile-strip" aria-label="اطلاعات پروفایل">
+        <div class="profile-identity"><div class="avatar-wrap"><img src="images/profile/client.jpg" alt="تصویر پروفایل مشتری"><button class="avatar-edit" type="button" data-edit-profile aria-label="ویرایش تصویر پروفایل">✎</button></div><div class="identity-copy"><h2 data-user-name>مشتری هوگو</h2><p data-user-email></p><button class="text-action" type="button" data-edit-profile>ویرایش اطلاعات <span>↗</span></button></div></div>
+        <div class="member-tag"><span class="member-dot"></span>حساب مشتری</div>
+      </section>
+
+      <section class="stats-grid" aria-label="خلاصه حساب">
+        <article class="stat-card"><span class="stat-icon">▦</span><span class="stat-label">نوبت‌های کل</span><strong data-total-bookings>—</strong><small>از ابتدای عضویت</small></article>
+        <article class="stat-card"><span class="stat-icon">★</span><span class="stat-label">موجودی کیف پول</span><strong data-wallet-balance>—</strong><small>موجودی قابل استفاده</small></article>
+        <article class="stat-card stat-card-accent"><span class="stat-icon">♔</span><span class="stat-label">نوبت‌های آینده</span><strong data-upcoming-count>—</strong><small>رزروهای ثبت‌شده</small></article>
+      </section>
+
+      <section class="section-block" id="upcoming">
+        <div class="section-heading"><div><span class="eyebrow">قرار بعدی شما</span><h2>نوبت پیش‌رو</h2></div><a href="#history" class="subtle-link">همه نوبت‌ها <span>←</span></a></div>
+        <div data-upcoming-list><p class="lead">در حال دریافت نوبت‌ها…</p></div>
+      </section>
+
+      <section class="reward-banner" id="wallet">
+        <div class="reward-art" aria-hidden="true"><span>H</span></div>
+        <div class="reward-copy"><span class="eyebrow">کیف پول مشتری</span><h2 data-wallet-title>موجودی کیف پول</h2><p data-wallet-description>برای شارژ کیف پول، رسید کارت‌به‌کارت را ثبت کنید.</p><button class="btn btn--sm" type="button" data-open-topup>درخواست شارژ کیف پول</button></div>
+      </section>
+
+      <section class="section-block" id="wallet-history">
+        <div class="section-heading"><div><span class="eyebrow">گردش مالی</span><h2>تراکنش‌ها و درخواست‌های شارژ</h2></div></div>
+        <div class="history-list" data-wallet-history><p class="lead">در حال دریافت گردش مالی…</p></div>
+      </section>
+
+      <section class="section-block" id="history">
+        <div class="section-heading"><div><span class="eyebrow">خدمات دریافت‌شده</span><h2>تاریخچه خدمات</h2></div><a href="#history" class="subtle-link">مشاهده همه <span>←</span></a></div>
+        <div class="history-list" data-history-list><p class="lead">در حال دریافت تاریخچه…</p></div>
+      </section>
+
+      <section class="account-settings" id="account-settings">
+        <div class="section-heading"><div><span class="eyebrow">مدیریت حساب</span><h2>تنظیمات و پشتیبانی</h2></div></div>
+        <div class="settings-grid"><button type="button" data-edit-profile><span class="setting-icon">♙</span><span><strong>اطلاعات حساب</strong><small>نام، ایمیل و شماره تماس</small></span><b>←</b></button><a href="mailto:info@hugobarbershop.example"><span class="setting-icon">☏</span><span><strong>پشتیبانی و راهنمایی</strong><small>در صورت نیاز با ما در ارتباط باشید</small></span><b>←</b></a><button class="mobile-logout" type="button" data-logout><span class="setting-icon">↪</span><span><strong>خروج از حساب</strong><small>خروج امن از حساب کاربری</small></span><b>←</b></button></div>
+      </section>
+      <footer class="page-footer"><span>HUGO BARBERSHOP</span><span>© ۲۰۲۶ تمامی حقوق محفوظ است.</span></footer>
+    </main>
+  </div>
+
+  <dialog class="profile-dialog" data-profile-dialog>
+    <form method="dialog" class="dialog-card" data-profile-form>
+      <button class="dialog-close" type="submit" aria-label="بستن">×</button><span class="eyebrow">حساب کاربری</span><h2>ویرایش اطلاعات</h2>
+      <label>نام<input name="first_name" required></label>
+      <label>نام خانوادگی<input name="last_name" required></label>
+      <label>شماره تماس<input name="phone" type="tel" readonly></label>
+      <button class="btn" type="button" data-save-profile>ذخیره تغییرات</button>
+    </form>
+  </dialog>
+  <dialog class="profile-dialog" data-topup-dialog>
+    <form class="dialog-card" data-topup-form>
+      <button class="dialog-close" type="button" data-close-topup aria-label="بستن">×</button><span class="eyebrow">شارژ کیف پول</span><h2>ثبت درخواست شارژ</h2>
+      <label>مبلغ به تومان<input name="amount" type="number" min="1" step="1000" required></label>
+      <label>تصویر رسید (JPG / PNG / WEBP)<input name="receipt" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+      <button class="btn" type="submit">ثبت درخواست برای بررسی</button><p data-topup-message role="status"></p>
+    </form>
+  </dialog>
+  <dialog class="confirm-dialog" data-logout-dialog><form method="dialog" class="dialog-card"><span class="eyebrow">خروج از حساب</span><h2>آیا مطمئن هستید؟</h2><p>با تأیید، نشست امن شما در سامانه باطل می‌شود.</p><div class="dialog-actions"><button class="btn btn--line btn--sm" value="cancel">انصراف</button><button class="danger-button" type="button" data-confirm-logout>تأیید خروج</button></div></form></dialog>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+<section class="cta">
+  <div class="cta__top"><h2>برش بعدی<br>از اینجا شروع می‌شود</h2><a class="btn btn--signal" href="book.html">رزرو صندلی ←</a></div>
+  <div class="cta__cols">
+    <div><span>استودیو / ۰۱</span>استودیوی اصلی<br><a class="ltr" href="https://www.google.com/maps/search/?api=1&query=45+Mercer+Street+New+York+NY+10013" target="_blank" rel="noopener">45 Mercer Street · New York, NY 10013</a></div>
+    <div><span>ساعت کاری</span>دوشنبه تا جمعه ۰۹:۰۰–۱۹:۰۰<br>شنبه ۰۹:۰۰–۱۷:۰۰ / یکشنبه تعطیل</div>
+    <div><span>تماس</span><a class="ltr" href="mailto:info@hugobarbershop.example">info@hugobarbershop.example</a></div>
+  </div>
+  <div class="cta__word" aria-hidden="true">HUGO</div>
+</section>
+<div class="foot"><b>سامانهٔ آرایشگری / ۰۰۱</b><span>وضعیت: آنلاین / نسخه ۰۱ / © ۲۰۲۶</span></div>
+<div class="live"><span>زمان محلی / <b data-time>—</b></span><span>© ۲۰۲۶ Hugo Barbershop</span></div>
+<div class="progress" aria-hidden="true"><span>سیستم / <b data-pct>۰٪</b></span><progress max="100" value="0"></progress></div>
+<div class="signal-bar"><span>صندلی بعدی / رزرو آنلاین</span><a class="btn btn--signal btn--sm" href="book.html">رزرو ←</a></div>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/auth-guard.js"></script><script src="js/main.js"></script><script src="js/profile.js"></script>
+</body>
+</html>

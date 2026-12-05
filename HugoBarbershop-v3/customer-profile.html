@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>پنل مشتری | HUGO Barbershop</title>
+  <meta name="description" content="پنل مشتریان هوگو باربرشاپ؛ مدیریت نوبت‌ها، پرداخت‌ها و کیف پول">
+  <link rel="stylesheet" href="css/customer-profile.css">
+  <script src="js/customer-profile.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="منوی حساب کاربری">
+      <a class="brand" href="#overview" aria-label="HUGO Barbershop">
+        <span class="brand-name">HUGO</span><span class="brand-sub">BARBERSHOP</span><i></i>
+      </a>
+      <nav class="side-nav" aria-label="بخش‌های پنل">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">⌂</span>نمای کلی حساب</button>
+        <button class="nav-link" data-page="appointments"><span class="nav-icon">▦</span>نوبت‌های من</button>
+        <button class="nav-link" data-page="payments"><span class="nav-icon">▤</span>پرداخت‌ها و رسیدها</button>
+        <button class="nav-link" data-page="wallet"><span class="nav-icon">◈</span>کیف پول و اعتبار</button>
+        <button class="nav-link" data-page="history"><span class="nav-icon">◷</span>تاریخچه خدمات</button>
+        <button class="nav-link" data-page="profile"><span class="nav-icon">♙</span>اطلاعات شخصی</button>
+        <button class="nav-link" data-page="support"><span class="nav-icon">◌</span>پشتیبانی</button>
+      </nav>
+      <div class="sidebar-home-link"><a class="nav-link" href="index.html"><span class="nav-icon">↩</span>بازگشت به خانه</a></div>
+      <div class="sidebar-bottom">
+        <button class="nav-link logout-link" id="sidebar-logout"><span class="nav-icon">⇥</span>خروج از حساب</button>
+        <p>LOOK GOOD · FEEL GREAT</p><i></i>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar hugo-site-header">
+        <a class="site-header-brand" href="index.html" aria-label="HUGO Barbershop - بازگشت به خانه">HUGO BARBERSHOP</a>
+        <div class="topbar-user">
+          <div class="avatar" id="user-avatar">H</div>
+          <div class="user-meta"><strong id="greeting">سلام، مشتری هوگو</strong><span id="user-phone">حساب مشتری HUGO Barbershop</span></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="notification-wrap">
+            <button class="icon-btn notification-btn" id="notifications-btn" aria-label="اعلان‌ها">♧<span></span></button>
+            <div class="notification-popover hidden" id="notification-popover">در حال حاضر اعلان جدیدی ندارید.</div>
+          </div>
+          <button class="icon-btn mobile-logout" id="mobile-logout" aria-label="خروج از حساب">⇥</button>
+          <button class="hugo-menu-toggle mobile-menu-btn" id="mobile-menu" type="button" aria-label="باز کردن منو" aria-controls="sidebar" aria-expanded="false"><span class="hugo-menu-line"></span><span class="hugo-menu-line"></span></button>
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+        <section class="page active" id="page-overview" data-title="نمای کلی حساب">
+          <section class="hero-panel">
+            <div class="hero-content"><span class="eyebrow">HUGO BARBERSHOP · CUSTOMER AREA</span><h1>به پنل کاربری هوگو خوش آمدید</h1><p id="hero-greeting">مدیریت نوبت‌ها، پرداخت‌ها و خدمات پیرایش شما در یک نگاه</p><i></i></div>
+          </section>
+          <div id="overview-data" class="loading-state">در حال دریافت اطلاعات حساب…</div>
+          <section class="section-block"><div class="section-heading"><i></i><h2>خدمات حساب کاربری</h2></div>
+            <div class="quick-grid">
+              <button class="quick-card" data-page="profile"><span>♙</span><strong>اطلاعات شخصی</strong><small>مشاهده و ویرایش</small><b>←</b></button>
+              <button class="quick-card" data-page="payments"><span>▤</span><strong>پرداخت‌ها و رسیدها</strong><small>مشاهده رسیدها</small><b>←</b></button>
+              <button class="quick-card" data-page="wallet"><span>◈</span><strong>کیف پول و اعتبار</strong><small>مدیریت موجودی</small><b>←</b></button>
+              <button class="quick-card" data-page="appointments"><span>▦</span><strong>نوبت‌های من</strong><small>مدیریت نوبت‌ها</small><b>←</b></button>
+            </div>
+          </section>
+          <section class="support-strip"><div><span class="support-icon">◌</span><div><h2>نیاز به پشتیبانی دارید؟</h2><p>پاسخ پرسش‌های متداول و راهنمای نوبت‌ها، پرداخت‌ها و کیف پول در دسترس است.</p></div></div><button class="btn btn-primary" data-page="support">بخش پشتیبانی <b>←</b></button></section>
+        </section>
+
+        <section class="page" id="page-appointments" data-title="نوبت‌های من">
+          <header class="page-heading"><h1>نوبت‌های من</h1><p>مشاهده وضعیت رزروها، جزئیات خدمت، ارسال مجدد رسید و درخواست لغو نوبت</p></header>
+          <div class="tabs" id="appointment-tabs"><button class="tab active" data-tab="upcoming">آینده <b id="count-upcoming">۰</b></button><button class="tab" data-tab="completed">انجام‌شده <b id="count-completed">۰</b></button><button class="tab" data-tab="cancelled">لغوشده <b id="count-cancelled">۰</b></button></div>
+          <div id="appointments-list" class="stack-list"></div>
+        </section>
+
+        <section class="page" id="page-payments" data-title="پرداخت‌ها و رسیدها">
+          <header class="page-heading"><h1>پرداخت‌ها و رسیدها</h1><p>مشاهده وضعیت پرداخت نوبت‌ها، سوابق رسید و امکان ارسال مجدد رسید ردشده</p></header>
+          <div id="payments-list" class="stack-list"></div>
+        </section>
+
+        <section class="page" id="page-wallet" data-title="کیف پول و اعتبار">
+          <header class="page-heading"><h1>کیف پول و اعتبار</h1><p>مشاهده موجودی فعلی، ثبت درخواست شارژ و تاریخچه تراکنش‌های مالی</p></header>
+          <div id="wallet-data" class="stack-list"></div>
+        </section>
+
+        <section class="page" id="page-history" data-title="تاریخچه خدمات">
+          <header class="page-heading"><h1>تاریخچه خدمات</h1><p>فهرست خدمات گذشته، آرایشگر، تاریخ مراجعه و مبلغ هر خدمت</p></header>
+          <div id="history-list" class="stack-list"></div>
+        </section>
+
+        <section class="page" id="page-profile" data-title="اطلاعات شخصی">
+          <header class="page-heading"><h1>اطلاعات شخصی</h1><p>ویرایش نام و نام خانوادگی ثبت‌شده در حساب کاربری هوگو</p></header>
+          <form id="profile-form" class="panel form-panel">
+            <div class="form-grid"><label>نام<input id="first-name" name="first_name" autocomplete="given-name" required></label><label>نام خانوادگی<input id="last-name" name="last_name" autocomplete="family-name" required></label></div>
+            <label>شماره تماس<input id="profile-phone" type="tel" dir="ltr" readonly></label>
+            <p class="form-error" id="profile-error"></p><button class="btn btn-primary" type="submit" id="profile-submit">ذخیره تغییرات</button>
+          </form>
+        </section>
+
+        <section class="page" id="page-support" data-title="پشتیبانی و راهنمایی">
+          <header class="page-heading"><h1>پشتیبانی و راهنمایی</h1><p>راهنمای مدیریت نوبت‌ها، بررسی رسیدهای پرداخت و شارژ کیف پول</p></header>
+          <section class="panel faq-panel"><h2>پرسش‌های متداول</h2>
+            <details><summary>چگونه می‌توانم نوبت رزروشده را لغو کنم؟</summary><p>از بخش «نوبت‌های من»، برای نوبت‌های در انتظار تأیید یا تأییدشده دکمه «درخواست لغو نوبت» فعال است.</p></details>
+            <details><summary>اگر رسید کارت‌به‌کارت رد شود چه کار باید کرد؟</summary><p>در بخش «پرداخت‌ها و رسیدها» یا جزئیات نوبت، دلیل رد نمایش داده می‌شود و تا سقف ۳ تلاش و پیش از پایان مهلت پرداخت می‌توانید رسید جدید ارسال کنید.</p></details>
+            <details><summary>شارژ کیف پول چگونه انجام می‌شود؟</summary><p>در بخش «کیف پول و اعتبار»، درخواست شارژ را به همراه تصویر رسید کارت‌به‌کارت (JPG، PNG یا WEBP) ثبت کنید تا پس از بررسی مدیریت به موجودی شما اضافه شود.</p></details>
+          </section>
+          <section class="panel contact-panel"><div><h2>ارتباط با پشتیبانی هوگو</h2><p>برای پیگیری مستقیم نوبت یا پرداخت، از طریق نشانی پشتیبانی ثبت‌شده در وب‌سایت هوگو با ما در ارتباط باشید.</p></div><a class="btn btn-primary" href="mailto:info@hugobarbershop.example">✉ ارسال پیام به پشتیبانی</a></section>
+        </section>
+
+        <footer class="hugo-site-footer" aria-label="اطلاعات و پیوندهای هوگو">
+          <div class="footer-cta">
+            <div><span class="footer-eyebrow">HUGO BARBERSHOP</span><h2>صندلی شما آماده است</h2><p>برای نوبت بعدی خود، همین حالا اقدام کنید.</p></div>
+            <div class="footer-cta-actions"><a class="footer-button footer-button-primary" href="index.html#contact">رزرو نوبت <span>↗</span></a><a class="footer-button" href="index.html#contact">تماس با آرایشگاه <span>↗</span></a></div>
+          </div>
+          <div class="footer-columns">
+            <section><h3>نشانی ما</h3><p>آدرس آرایشگاه پس از ثبت اطلاعات درج می‌شود</p><a href="index.html#contact">مشاهده مسیر</a></section>
+            <section><h3>ساعات کاری</h3><p>روزهای کاری <span>ساعات کاری ثبت نشده</span></p><p>روز تعطیل <span>ساعات کاری ثبت نشده</span></p></section>
+            <section><h3>تماس با ما</h3><p>ایمیل ثبت نشده</p><p>شماره تماس ثبت نشده</p></section>
+            <section><h3>دسترسی سریع</h3><a href="index.html">خانه</a><a href="index.html#services">خدمات</a><a href="index.html#contact">رزرو نوبت</a><a href="index.html#about">درباره ما</a></section>
+          </div>
+          <div class="footer-bottom"><strong>HUGO BARBERSHOP</strong><span>© ۲۰۲۶ هوگو باربرشاپ · تمامی حقوق محفوظ است</span></div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="topup-modal" role="dialog" aria-modal="true" aria-labelledby="topup-title">
+    <form class="modal panel" id="topup-form"><button type="button" class="modal-close" data-close-modal aria-label="بستن">×</button><h2 id="topup-title">درخواست شارژ کیف پول</h2><p>درخواست‌های شارژ از طریق رسید کارت‌به‌کارت و پس از بررسی مدیر ثبت می‌شوند.</p>
+      <label>مبلغ به تومان<input id="topup-amount" type="number" min="1" step="1000" placeholder="مثلاً ۵۰۰۰۰۰" required></label>
+      <label>تصویر رسید (JPG / PNG / WEBP)<input id="topup-receipt" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+      <p class="form-error" id="topup-error"></p><button class="btn btn-primary full-width" type="submit" id="topup-submit">ثبت درخواست برای بررسی</button>
+    </form>
+  </div>
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><div class="modal panel"><h2 id="confirm-title">تأیید عملیات</h2><p id="confirm-message">آیا مطمئن هستید؟</p><div class="modal-actions"><button class="btn btn-outline" data-close-modal>انصراف</button><button class="btn btn-danger" id="confirm-action">تأیید</button></div></div></div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>

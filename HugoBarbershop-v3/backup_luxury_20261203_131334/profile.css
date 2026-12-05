@@ -1,0 +1,221 @@
+/* Hugo Barbershop — customer profile. Uses the same tokens, nav, buttons and clipped-corner blocks as the main site (site.css). */
+[hidden]{display:none!important}
+.cutbox{--cut:28px;clip-path:polygon(0 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+
+/* bell in the shared nav */
+.header-actions{position:relative}
+.icon-button{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:transparent;display:grid;place-items:center;position:relative;transition:background .18s,color .18s}
+.icon-button:hover{background:var(--ink);color:var(--paper)}
+.icon-button svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.notification-button i{position:absolute;top:8px;inset-inline-end:9px;width:7px;height:7px;border-radius:50%;background:#d6452f}
+.notification-panel{position:absolute;top:52px;inset-inline-start:0;width:240px;padding:16px;background:var(--ink);color:var(--paper);font-size:13px;z-index:70}
+
+/* layout */
+.page-shell{width:min(1320px,100% - 2*var(--pad));margin:40px auto 72px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+.main-content{min-width:0;display:grid;gap:28px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.eyebrow::before{content:'';width:24px;height:1px;background:currentColor;opacity:.6}
+
+/* sidebar */
+.account-sidebar{position:sticky;top:calc(var(--nav-h) + 24px);min-height:560px;display:flex;flex-direction:column;padding:24px 16px;background:var(--ink);color:var(--paper);--cut:28px;clip-path:polygon(0 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.sidebar-user{display:flex;align-items:center;gap:12px;padding:0 6px 22px;border-bottom:1px solid var(--moss)}
+.sidebar-user img{width:48px;height:48px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:1px solid var(--signal)}
+.sidebar-user strong,.sidebar-user span{display:block}
+.sidebar-user strong{font-size:16px;line-height:1.6}
+.sidebar-user span{font-size:12px;color:var(--muted-dk)}
+.account-nav{display:grid;gap:4px;padding:18px 0}
+.account-nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;font-size:15px;color:var(--mist);border-inline-start:2px solid transparent;transition:background .15s,color .15s}
+.account-nav a:hover,.account-nav a.active{background:rgba(255,255,255,.06);color:var(--paper);border-inline-start-color:var(--signal)}
+.nav-icon{width:22px;text-align:center;font-size:18px;color:var(--signal)}
+.sidebar-support,.logout-link{display:flex;justify-content:space-between;width:100%;padding:16px 12px;font-size:13px;border:0;border-top:1px solid var(--moss);background:none;text-align:start}
+.sidebar-support{margin-top:auto;color:var(--mist)}
+.logout-link{padding-bottom:4px;color:#ff9a86}
+
+/* welcome (ink block, monochrome photo, clipped corner) */
+.welcome-panel{position:relative;isolation:isolate;overflow:hidden;min-height:260px;display:flex;align-items:center;padding:40px 48px;color:var(--paper);background:var(--ink) url('../images/profile/hero.jpg') left center/cover no-repeat;background-blend-mode:luminosity;--cut:40px;clip-path:polygon(0 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.welcome-panel::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to left,rgba(23,25,22,.95) 38%,rgba(23,25,22,.2))}
+.welcome-panel .eyebrow{color:var(--muted-dk)}
+.welcome-copy{max-width:560px}
+.welcome-copy h1{font-size:clamp(30px,3.6vw,56px);font-weight:900;line-height:1.35;margin-bottom:6px}
+.welcome-copy h1 b{color:var(--signal);font-weight:900}
+.welcome-copy p{color:var(--mist);font-size:16px}
+.welcome-avatar{display:none}
+
+/* identity strip */
+.profile-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 26px;border:1px solid var(--rule)}
+.profile-identity{display:flex;align-items:center;gap:16px}
+.avatar-wrap{position:relative}
+.avatar-wrap img{width:76px;height:76px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:2px solid var(--ink)}
+.avatar-edit{position:absolute;bottom:-2px;inset-inline-start:-4px;width:28px;height:28px;border-radius:50%;border:1px solid var(--ink);background:var(--paper)}
+.identity-copy h2{font-size:22px;font-weight:900;line-height:1.5}
+.identity-copy p{direction:ltr;text-align:right;color:var(--muted);font-size:14px}
+.text-action{border:0;background:none;padding:2px 0;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.member-tag{padding:7px 14px;border:1px solid var(--rule);font-size:13px;font-weight:600}
+.member-dot,.appointment-status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--focus);margin-inline-end:8px}
+
+/* stats */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);color:var(--paper);--cut:28px;clip-path:polygon(0 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.stat-card{position:relative;display:flex;flex-direction:column;align-items:center;padding:28px 20px;text-align:center;border-inline-end:1px solid var(--moss)}
+.stat-card:last-child{border-inline-end:0}
+.stat-icon{position:absolute;top:14px;inset-inline-start:16px;font-size:18px;color:var(--signal)}
+.stat-label{font-size:13px;color:var(--muted-dk)}
+.stat-card strong{font-size:clamp(34px,3.4vw,52px);font-weight:900;line-height:1.3}
+.stat-card small{font-size:12px;color:var(--muted-dk)}
+.stat-card-accent strong{color:var(--signal)}
+
+/* sections */
+.section-block{display:grid;gap:16px}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px}
+.section-heading h2{font-size:clamp(26px,2.6vw,38px);font-weight:900;line-height:1.4}
+.subtle-link{font-size:13px;color:var(--muted);white-space:nowrap}
+.subtle-link span{color:var(--ink)}
+
+/* appointment */
+.appointment-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:24px;padding:14px;border:1px solid var(--rule)}
+.appointment-image{width:100%;height:230px;object-fit:cover;filter:grayscale(1);--cut:28px;clip-path:polygon(0 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.appointment-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 12px}
+.appointment-status{font-size:13px;font-weight:600}
+.appointment-info h3{font-size:24px;font-weight:900;margin:10px 0 0;line-height:1.5}
+.appointment-time{font-size:15px}
+.appointment-time span{color:var(--focus)}
+.appointment-services{margin:4px 0 16px;color:var(--muted);font-size:14px}
+.appointment-extra{display:flex;flex-wrap:wrap;gap:24px;padding:16px 20px;border:1px solid var(--rule);font-size:13px}
+.appointment-extra div{display:grid}
+.appointment-extra span,.appointment-extra p{color:var(--muted)}
+.appointment-extra p{width:100%}
+.success-text{color:#3f7a2c}
+
+/* reward: the signal-lime block, like the booking CTA on the main site */
+.reward-banner{display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:200px;padding:30px 48px;background:var(--signal);color:var(--ink);--cut:40px;clip-path:polygon(0 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.reward-banner .eyebrow{color:var(--moss)}
+.reward-copy h2{font-size:clamp(30px,3.4vw,52px);font-weight:900;line-height:1.35}
+.reward-copy p{margin-bottom:14px;font-size:16px}
+.coupon-code{display:block;margin-top:10px;font-size:14px;font-weight:700}
+.reward-art{order:2;position:relative;display:grid;place-items:center;width:34%;height:140px}
+.reward-art::before,.reward-art::after{content:'';position:absolute;border:1px solid var(--ink);transform:rotate(45deg)}
+.reward-art::before{width:100px;height:100px}
+.reward-art::after{width:64px;height:64px;opacity:.5}
+.reward-art span{position:relative;z-index:1;font-size:36px;font-weight:900;direction:ltr}
+
+/* history */
+.history-list{border-top:1px solid var(--ink)}
+.history-item{display:flex;align-items:center;gap:14px;padding:14px 8px;border-bottom:1px solid var(--rule);transition:background .15s}
+.history-item:hover{background:var(--sage-2)}
+.history-item img{width:56px;height:56px;object-fit:cover;filter:grayscale(1)}
+.history-name{display:grid;min-width:0}
+.history-name strong{font-size:17px;font-weight:800;line-height:1.6}
+.history-name span{font-size:13px;color:var(--muted);line-height:1.6}
+.history-item time{margin-inline-start:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.history-arrow{font-size:20px}
+
+/* settings */
+.account-settings{padding:24px;border:1px solid var(--rule)}
+.settings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.settings-grid>a,.settings-grid>button{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--rule);background:transparent;text-align:start;transition:background .15s,border-color .15s}
+.settings-grid>a:hover,.settings-grid>button:hover{background:var(--sage-2);border-color:var(--ink)}
+.setting-icon{width:28px;text-align:center;font-size:20px;color:var(--moss)}
+.settings-grid strong,.settings-grid small{display:block;line-height:1.6}
+.settings-grid strong{font-size:15px}
+.settings-grid small{font-size:12px;color:var(--muted)}
+.settings-grid b{margin-inline-start:auto;font-size:18px}
+.mobile-logout{display:none!important}
+.page-footer{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
+.page-footer span:first-child{direction:ltr;letter-spacing:.12em}
+
+/* dialogs + toast */
+.profile-dialog,.confirm-dialog{width:440px;max-width:calc(100% - 32px);padding:0;border:0;background:transparent;color:var(--ink)}
+.profile-dialog::backdrop,.confirm-dialog::backdrop{background:rgba(23,25,22,.8);backdrop-filter:blur(4px)}
+.dialog-card{position:relative;display:grid;gap:14px;padding:30px;background:var(--paper);--cut:22px;clip-path:polygon(0 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.dialog-card h2{font-size:26px;font-weight:900}
+.dialog-card p{color:var(--muted);font-size:14px}
+.dialog-close{position:absolute;top:12px;inset-inline-end:16px;border:0;background:none;font-size:26px;color:var(--muted)}
+.dialog-card label{display:grid;gap:5px;font-size:13px}
+.dialog-card input{width:100%;padding:11px 12px;border:1px solid var(--rule);background:#f4f2ec;border-radius:0}
+.dialog-card input[type=email],.dialog-card input[type=tel]{direction:ltr;text-align:right}
+.dialog-card input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.dialog-actions{display:flex;gap:10px}
+.danger-button{padding:9px 18px;border:0;background:#b8341f;color:#fff;font-size:13px;font-weight:700}
+.toast{position:fixed;bottom:24px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);z-index:200;padding:12px 22px;background:var(--ink);color:var(--paper);font-size:13px;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:none}
+
+@media(max-width:1000px){.page-shell{grid-template-columns:220px minmax(0,1fr);gap:18px}.welcome-panel,.reward-banner{padding-inline:28px}}
+@media(max-width:809px){
+  .page-shell{display:block;width:100%;margin:0 0 28px}
+  .account-sidebar{display:none}
+  .main-content{gap:20px}
+  .main-content>*:not(.welcome-panel){margin-inline:var(--pad)}
+  .welcome-panel{min-height:300px;align-items:flex-end;padding:26px 22px 28px;clip-path:none;background-position:38% center}
+  .welcome-panel::before{background:linear-gradient(0deg,rgba(23,25,22,.96) 0,rgba(23,25,22,.8) 42%,rgba(23,25,22,.1))}
+  .welcome-copy{position:relative;width:100%;padding-inline-end:112px}
+  .welcome-avatar{display:block;position:absolute;inset-inline-end:0;bottom:0;width:96px;height:96px}
+  .welcome-avatar img{width:96px;height:96px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:2px solid var(--signal)}
+  .welcome-avatar button{position:absolute;bottom:0;inset-inline-start:-2px;width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);background:var(--paper);color:var(--ink)}
+  .profile-strip{display:none}
+  .stat-card{padding:20px 6px}.stat-icon{display:none}.stat-label{font-size:11px}.stat-card small{font-size:10px}
+  .appointment-card{grid-template-columns:1fr 1fr;gap:10px;padding:8px}
+  .appointment-image{height:180px}.appointment-info{padding:2px 4px}.appointment-info h3{font-size:16px}
+  .reward-banner{min-height:160px;padding:22px 20px;gap:12px;clip-path:none}
+  .reward-art{width:30%;height:100px}.reward-art::before{width:68px;height:68px}.reward-art::after{width:44px;height:44px}.reward-art span{font-size:24px}
+  .history-item img{width:46px;height:46px}.history-name strong{font-size:14px}.history-item time{font-size:11px}
+  .account-settings{padding:16px}.settings-grid{grid-template-columns:1fr}
+  .mobile-logout{display:flex!important;color:#b8341f}
+  .page-footer{padding:0 var(--pad);font-size:11px}
+  .toast{bottom:84px}
+}
+
+/* Customer account live data states */
+[data-wallet-history] .history-item{grid-template-columns:1fr auto auto;gap:18px}
+[data-upcoming-list] .appointment-card{margin-bottom:18px}
+[data-cancel-appointment]{margin-top:10px}
+[data-wallet-history] .lead,[data-history-list] .lead{padding:18px 0;color:var(--muted)}
+
+
+/* Booking receipt rejection and retry flow */
+.receipt-review-panel{width:100%;margin-top:16px;padding:14px;border:1px solid var(--rule);background:rgba(0,0,0,.025);display:grid;gap:10px}
+.receipt-review-panel>strong{font-size:14px}
+.receipt-review-panel ol{margin:0;padding:0 20px 0 0;display:grid;gap:8px}
+.receipt-attempt{font-size:13px;display:grid;gap:3px}
+.receipt-attempt small{color:var(--muted);line-height:1.8}
+.receipt-attempt--rejected{color:#b8341f}
+.receipt-attempt--approved{color:#28764a}
+.receipt-attempt--pending{color:var(--muted)}
+.receipt-retry-form{display:grid;gap:9px;padding-top:10px;border-top:1px solid var(--rule)}
+.receipt-retry-form label{display:grid;gap:7px;font-size:13px}
+.receipt-retry-form input[type=file]{max-width:100%;font:inherit}
+.receipt-retry-deadline,.receipt-retry-expired,.receipt-retry-pending,.receipt-retry-message{margin:0;font-size:13px;line-height:1.9}
+.receipt-retry-expired{color:#b8341f}
+.receipt-retry-pending{color:var(--muted)}
+.receipt-retry-form button:disabled{opacity:.55;cursor:wait}
+@media(max-width:640px){.receipt-review-panel{padding:11px}.receipt-retry-form input[type=file]{font-size:12px}}
+
+
+/* Compact appointment cards and persistent cancelled-booking history */
+.appointment-card-payment{margin:5px 0 10px;color:var(--muted);font-size:13px;line-height:1.8}
+.appointment-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+.appointment-details-content{width:100%;margin-top:12px}
+.appointment-details[hidden]{display:none!important}
+.appointment-details-content .appointment-extra{margin-top:8px}
+.appointment-cancellation-reason{margin:10px 0;padding:10px 12px;border-inline-start:3px solid #b8341f;background:rgba(184,52,31,.06);font-size:13px;line-height:1.9}
+.receipt-retry-terminal{margin:0;padding:10px 12px;background:rgba(184,52,31,.07);color:#a52d1b;font-size:13px;line-height:1.9}
+.history-appointment-card{padding:14px 8px;border-bottom:1px solid var(--rule);display:grid;gap:8px}
+.history-appointment-summary{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.history-appointment-summary>div{display:grid;gap:3px;min-width:0}
+.history-appointment-summary strong{font-size:15px}
+.history-appointment-summary span{font-size:12px;color:var(--muted)}
+.history-appointment-status{white-space:nowrap;padding:4px 8px;border:1px solid var(--rule);font-size:12px}
+.history-appointment-status--cancelled{color:#a52d1b;border-color:rgba(184,52,31,.35)}
+.history-appointment-details>summary{cursor:pointer;width:max-content;max-width:100%;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.history-appointment-details[open]{padding-top:8px}
+@media(max-width:809px){
+  [data-upcoming-list] .appointment-card{grid-template-columns:1fr;gap:0;padding:14px;margin-bottom:12px}
+  [data-upcoming-list] .appointment-image{display:none}
+  [data-upcoming-list] .appointment-info{padding:0;align-items:stretch}
+  [data-upcoming-list] .appointment-info h3{font-size:17px;margin:5px 0}
+  [data-upcoming-list] .appointment-time{font-size:13px;margin:2px 0}
+  [data-upcoming-list] .appointment-card-payment{margin:3px 0 8px;font-size:12px}
+  [data-upcoming-list] .appointment-card-actions{gap:7px}
+  [data-upcoming-list] .appointment-card-actions .btn{font-size:12px;padding:8px 11px}
+  [data-upcoming-list] .appointment-details-content .appointment-extra{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+  .history-appointment-summary{align-items:flex-start}
+  .history-appointment-summary strong{font-size:14px}
+}

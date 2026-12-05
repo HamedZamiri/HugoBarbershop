@@ -1,0 +1,177 @@
+/* Hugo Barbershop — live booking data */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fa = v => String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const money = v => new Intl.NumberFormat('fa-IR').format(Number(v || 0)) + ' تومان';
+  const state = { service:null, barber:null, date:null, slot:null, services:[], barbers:[], days:[], timezone:'Asia/Tehran', slots:[] };
+  const box = g => $(`[data-group="${g}"]`);
+  const sum = k => $(`[data-sum="${k}"]`);
+  const apiBase = String(window.HUGO_CONFIG?.apiBase || '/api/v1').replace(/\/+$/, '');
+
+  async function api(path) {
+    const response = await fetch(`${apiBase}${path}`, { headers:{Accept:'application/json'} });
+    let data = {};
+    try { data = await response.json(); } catch {}
+    if (!response.ok) throw new Error(data.detail || `خطا در دریافت اطلاعات (${response.status})`);
+    return data;
+  }
+
+  function message(group, text) {
+    box(group).innerHTML = `<p class="bk-note">${esc(text)}</p>`;
+  }
+
+  function dateInTehran(offset) {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone:state.timezone, year:'numeric', month:'2-digit', day:'2-digit'
+    }).formatToParts(new Date());
+    const p = Object.fromEntries(parts.map(x => [x.type,x.value]));
+    const d = new Date(Date.UTC(+p.year, +p.month-1, +p.day+offset));
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+  }
+
+  function dateLabel(value, options) {
+    return new Intl.DateTimeFormat('fa-IR', {...options,timeZone:state.timezone})
+      .format(new Date(`${value}T12:00:00Z`));
+  }
+
+  function renderServices() {
+    box('service').innerHTML = state.services.map(s => `
+      <button class="opt" type="button" data-key="${s.id}" aria-pressed="${state.service?.id===s.id}">
+        <span class="top"><span>${esc(s.description || 'خدمات هوگو')}</span><span>${money(s.price)}</span></span>
+        <strong>${esc(s.name)}</strong>
+        <small>${fa(s.duration_minutes)} دقیقه</small>
+      </button>`).join('') || '<p class="bk-note">در حال حاضر خدمتی برای رزرو وجود ندارد.</p>';
+  }
+
+  function renderBarbers() {
+    box('barber').innerHTML = state.barbers.map(b => `
+      <button class="opt opt--barber" type="button" data-key="${b.id}" aria-pressed="${state.barber?.id===b.id}">
+        <strong>${esc(b.name)}</strong><small>آرایشگر هوگو</small>
+      </button>`).join('') || '<p class="bk-note">در حال حاضر آرایشگر فعالی ثبت نشده است.</p>';
+  }
+
+  function renderDates() {
+    box('date').innerHTML = state.days.map(d => `
+      <button class="opt opt--date" type="button" data-date="${d}" aria-pressed="${state.date===d}">
+        <small>${esc(dateLabel(d,{weekday:'long'}))}</small>
+        <strong>${esc(dateLabel(d,{day:'numeric'}))}</strong>
+        <small>${esc(dateLabel(d,{month:'short'}))}</small>
+      </button>`).join('');
+  }
+
+  function renderSlots() {
+    box('time').innerHTML = state.slots.map((slot,i) => {
+      const time = new Intl.DateTimeFormat('fa-IR',{
+        timeZone:state.timezone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+      }).format(new Date(slot.starts_at));
+      return `<button class="opt opt--time" type="button" data-slot="${i}" aria-pressed="${state.slot===slot.starts_at}">
+        <strong>${esc(time)}</strong>
+      </button>`;
+    }).join('') || '<p class="bk-note">برای این تاریخ ساعت آزادی وجود ندارد.</p>';
+  }
+
+  function renderSummary() {
+    if (sum('service')) sum('service').textContent = state.service?.name || '—';
+    if (sum('barber')) sum('barber').textContent = state.barber?.name || '—';
+    if (sum('dur')) sum('dur').textContent = state.service ? fa(state.service.duration_minutes)+' دقیقه' : '—';
+    if (sum('price')) sum('price').textContent = state.service ? money(state.service.price) : '—';
+    if (sum('when')) {
+      const time = state.slot ? new Intl.DateTimeFormat('fa-IR',{
+        timeZone:state.timezone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+      }).format(new Date(state.slot)) : '';
+      sum('when').textContent = state.date
+        ? dateLabel(state.date,{weekday:'long',year:'numeric',month:'long',day:'numeric'}) + (time ? ' — '+time : '')
+        : '—';
+    }
+    const done = [state.service,state.barber,state.date,state.slot].filter(Boolean).length;
+    $$('[data-bar] i').forEach((el,i) => el.classList.toggle('on',i<=done));
+  }
+
+  async function loadAvailability() {
+    state.slot = null;
+    state.slots = [];
+    renderSummary();
+    if (!state.service || !state.barber || !state.date) {
+      message('time','ابتدا خدمت، آرایشگر و تاریخ را انتخاب کن.');
+      return;
+    }
+    message('time','در حال بررسی ساعت‌های آزاد...');
+    try {
+      const query = new URLSearchParams({
+        date:state.date,service_id:state.service.id,barber_id:state.barber.id
+      });
+      const result = await api(`/availability/?${query}`);
+      state.slots = Array.isArray(result.slots) ? result.slots : [];
+      renderSlots();
+    } catch (error) {
+      message('time',error.message || 'دریافت ساعت‌های آزاد ناموفق بود.');
+    }
+  }
+
+  box('service').addEventListener('click', e => {
+    const button = e.target.closest('[data-key]');
+    if (!button) return;
+    state.service = state.services.find(x => String(x.id)===button.dataset.key) || null;
+    state.date = null; state.slot = null; state.slots = [];
+    renderServices(); renderDates(); message('time','ابتدا تاریخ را انتخاب کن.');
+    renderSummary();
+  });
+
+  box('barber').addEventListener('click', e => {
+    const button = e.target.closest('[data-key]');
+    if (!button) return;
+    state.barber = state.barbers.find(x => String(x.id)===button.dataset.key) || null;
+    state.date = null; state.slot = null; state.slots = [];
+    renderBarbers(); renderDates(); message('time','ابتدا تاریخ را انتخاب کن.');
+    renderSummary();
+  });
+
+  box('date').addEventListener('click', e => {
+    const button = e.target.closest('[data-date]');
+    if (!button) return;
+    state.date = button.dataset.date;
+    renderDates();
+    loadAvailability();
+    renderSummary();
+  });
+
+  box('time').addEventListener('click', e => {
+    const button = e.target.closest('[data-slot]');
+    if (!button) return;
+    const slot = state.slots[Number(button.dataset.slot)];
+    if (!slot) return;
+    state.slot = slot.starts_at;
+    renderSlots(); renderSummary();
+  });
+
+  async function init() {
+    try {
+      message('service','در حال دریافت خدمات...');
+      message('barber','در حال دریافت آرایشگران...');
+      const [services,barbers,settings] = await Promise.all([
+        api('/services/'),api('/barbers/'),api('/settings/public/')
+      ]);
+      state.services = Array.isArray(services) ? services : (services.results || []);
+      state.barbers = Array.isArray(barbers) ? barbers : [];
+      state.timezone = settings.timezone || 'Asia/Tehran';
+      state.days = Array.from({length:14},(_,i)=>dateInTehran(i));
+      renderServices(); renderBarbers(); renderDates();
+      const q = new URLSearchParams(location.search);
+      const serviceId = q.get('service');
+      const barberId = q.get('barber');
+      if (serviceId) state.service = state.services.find(x=>String(x.id)===serviceId) || null;
+      if (barberId) state.barber = state.barbers.find(x=>String(x.id)===barberId) || null;
+      renderServices(); renderBarbers(); renderSummary();
+      message('time','ابتدا تاریخ را انتخاب کن.');
+    } catch (error) {
+      message('service',error.message || 'دریافت خدمات ناموفق بود.');
+      message('barber','اطلاعات آرایشگرها دریافت نشد.');
+      message('date','اتصال به سامانه رزرو برقرار نشد.');
+      message('time','لطفاً اتصال سرور را بررسی و صفحه را تازه‌سازی کن.');
+    }
+  }
+
+  init();
+})();

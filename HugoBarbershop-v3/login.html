@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>ورود و ثبت‌نام — Hugo Barbershop</title>
+<meta name="robots" content="noindex">
+<!-- Django: render the CSRF token here ( {% csrf_token %} or a cookie via ensure_csrf_cookie ). auth.js reads the "csrftoken" cookie, or this meta tag. -->
+<meta name="csrf-token" content="">
+<meta name="guest-only" content="1">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/auth.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<main class="auth">
+  <div class="auth__bar">
+    <a class="brand" href="index.html" aria-label="Hugo Barbershop"><img src="images/logo.jpg" alt=""><b>HUGO</b></a>
+    <a class="link" href="index.html">بازگشت به سایت →</a>
+  </div>
+  <section class="auth__panel" aria-label="ورود و ثبت‌نام">
+    <div class="auth__box">
+      <div class="auth__top">
+        <a class="brand" href="index.html" aria-label="Hugo Barbershop"><img src="images/logo.jpg" alt=""><b>HUGO</b></a>
+        <a class="link" href="index.html">بازگشت به سایت →</a>
+      </div>
+      <p class="auth__note" data-next-note hidden>برای رزرو نوبت اول وارد شو یا ثبت‌نام کن؛ بعدش مستقیم به رزرو برمی‌گردی.</p>
+      <div class="auth__tabs" role="tablist" aria-label="ورود یا ثبت‌نام" data-tabs>
+        <button type="button" role="tab" aria-selected="true" data-tab="login">ورود</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="register">ثبت‌نام</button>
+      </div>
+      <div class="alert" role="alert" data-alert hidden></div>
+      <noscript><p class="alert alert--error">برای ورود و ثبت‌نام، جاوااسکریپت باید فعال باشد.</p></noscript>
+
+      <!-- ورود با شماره و رمز -->
+      <form class="view" data-view="login" novalidate>
+        <span class="eyebrow">حساب مشتری / ورود</span>
+        <h1 tabindex="-1">ورود به حساب</h1>
+        <p class="lead">برای مدیریت نوبت‌ها و دیدن تاریخچهٔ برش‌هایت وارد شو.</p>
+        <div class="field"><label for="login-phone">شمارهٔ موبایل</label>
+          <div class="phone"><span class="phone__cc" dir="ltr" aria-hidden="true">+۹۸</span><input class="phone__input" id="login-phone" name="phone" type="tel" inputmode="numeric" autocomplete="username" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" dir="ltr"></div>
+          <p class="field__err" data-err="phone"></p></div>
+        <div class="field"><div class="field__row"><label for="login-pass">رمز عبور</label><button type="button" class="link" data-go="forgot">فراموشی رمز عبور؟</button></div>
+          <div class="pw"><input class="input" id="login-pass" name="password" type="password" autocomplete="current-password"><button type="button" class="pw__toggle" data-toggle-pass aria-pressed="false">نمایش</button></div>
+          <p class="field__err" data-err="password"></p></div>
+        <div class="actionbar"><button class="btn btn--signal btn--block" type="submit">ورود <span class="arr" aria-hidden="true">←</span></button></div>
+        <div class="or"><span>یا</span></div>
+        <div data-google-signin aria-label="ورود با حساب گوگل"></div>
+        <p class="switch">حساب نداری؟ <button type="button" class="link link--strong" data-go="register">ثبت‌نام</button></p>
+      </form>
+
+      <!-- ثبت‌نام: شماره موبایل -->
+      <form class="view" data-view="register" novalidate hidden>
+        <span class="eyebrow">حساب مشتری / ثبت‌نام</span>
+        <h1 tabindex="-1">ساخت حساب</h1>
+        <p class="lead">شمارهٔ موبایلت را وارد کن تا کد تأیید برایت پیامک شود.</p>
+        <div class="field"><label for="reg-phone">شمارهٔ موبایل</label>
+          <div class="phone"><span class="phone__cc" dir="ltr" aria-hidden="true">+۹۸</span><input class="phone__input" id="reg-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" dir="ltr"></div>
+          <p class="field__err" data-err="phone"></p></div>
+        <div class="field"><label class="check"><input type="checkbox" name="terms"><span>با <!-- TODO: لینک صفحهٔ قوانین --><a href="#">قوانین و حریم خصوصی</a> موافقم.</span></label>
+          <p class="field__err" data-err="terms"></p></div>
+        <div class="actionbar"><button class="btn btn--signal btn--block" type="submit">ارسال کد تأیید <span class="arr" aria-hidden="true">←</span></button></div>
+
+        <p class="switch">قبلاً ثبت‌نام کرده‌ای؟ <button type="button" class="link link--strong" data-go="login">ورود</button></p>
+      </form>
+
+      <!-- فراموشی رمز: شماره -->
+      <form class="view" data-view="forgot" novalidate hidden>
+        <span class="eyebrow">حساب مشتری / بازیابی</span>
+        <h1 tabindex="-1">فراموشی رمز عبور</h1>
+        <p class="lead">شمارهٔ موبایل حسابت را وارد کن تا کد تأیید برایت پیامک شود.</p>
+        <div class="field"><label for="forgot-phone">شمارهٔ موبایل</label>
+          <div class="phone"><span class="phone__cc" dir="ltr" aria-hidden="true">+۹۸</span><input class="phone__input" id="forgot-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" dir="ltr"></div>
+          <p class="field__err" data-err="phone"></p></div>
+        <div class="actionbar"><button class="btn btn--signal btn--block" type="submit">ارسال کد تأیید <span class="arr" aria-hidden="true">←</span></button></div>
+        <p class="switch"><button type="button" class="link link--strong" data-go="login">بازگشت به ورود</button></p>
+      </form>
+
+      <!-- کد OTP (مشترک بین ثبت‌نام، ایمیل و فراموشی رمز) -->
+      <form class="view" data-view="otp" novalidate hidden>
+        <span class="eyebrow">تأیید هویت</span>
+        <h1 tabindex="-1">کد تأیید را وارد کن</h1>
+        <p class="lead" data-otp-lead></p>
+        <div class="field"><div class="otp" data-otp role="group" aria-label="کد تأیید"></div>
+          <p class="field__err" data-err="code"></p></div>
+        <div class="actionbar"><button class="btn btn--signal btn--block" type="submit">تأیید <span class="arr" aria-hidden="true">←</span></button></div>
+        <div class="otp__meta">
+          <div class="timer" data-timer hidden><span class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring__bg" cx="24" cy="24" r="21"/><circle class="ring__fg" cx="24" cy="24" r="21" data-ring/></svg><b data-ring-num></b></span><span>تا ارسال مجدد کد</span></div>
+          <button type="button" class="link link--strong" data-resend hidden>ارسال مجدد کد</button>
+          <button type="button" class="link" data-edit>ویرایش شماره</button>
+        </div>
+        <details class="help"><summary>کد نرسید؟</summary><ul data-help></ul></details>
+      </form>
+
+      <!-- تکمیل ثبت‌نام -->
+      <form class="view" data-view="profile" novalidate hidden>
+        <span class="eyebrow">حساب مشتری / تکمیل اطلاعات</span>
+        <h1 tabindex="-1">تکمیل ثبت‌نام</h1>
+        <p class="lead" data-profile-lead></p>
+        <div class="field"><label for="p-first-name">نام</label>
+          <input class="input" id="p-first-name" name="first_name" type="text" autocomplete="given-name" required>
+          <p class="field__err" data-err="first_name"></p></div>
+        <div class="field"><label for="p-last-name">نام خانوادگی</label>
+          <input class="input" id="p-last-name" name="last_name" type="text" autocomplete="family-name" required>
+          <p class="field__err" data-err="last_name"></p></div>
+        <div class="field" data-pass-block><label for="p-pass">رمز عبور</label>
+          <div class="pw"><input class="input" id="p-pass" name="password" type="password" autocomplete="new-password" data-strength><button type="button" class="pw__toggle" data-toggle-pass aria-pressed="false">نمایش</button></div>
+          <div class="meter" data-meter data-score="0"><i></i><i></i><i></i><i></i><span data-meter-label></span></div>
+          <ul class="rules"><li data-rule="len">حداقل ۸ کاراکتر</li><li data-rule="mix">شامل حرف و عدد</li></ul>
+          <p class="field__err" data-err="password"></p></div>
+        <div class="actionbar"><button class="btn btn--signal btn--block" type="submit">ساخت حساب <span class="arr" aria-hidden="true">←</span></button></div>
+      </form>
+
+      <!-- رمز جدید -->
+      <form class="view" data-view="reset" novalidate hidden>
+        <span class="eyebrow">حساب مشتری / بازیابی</span>
+        <h1 tabindex="-1">رمز عبور جدید</h1>
+        <p class="lead">شمارهٔ موبایلت تأیید شد. یک رمز عبور جدید انتخاب کن.</p>
+        <div class="field"><label for="r-pass">رمز عبور جدید</label>
+          <div class="pw"><input class="input" id="r-pass" name="password" type="password" autocomplete="new-password" data-strength><button type="button" class="pw__toggle" data-toggle-pass aria-pressed="false">نمایش</button></div>
+          <div class="meter" data-meter data-score="0"><i></i><i></i><i></i><i></i><span data-meter-label></span></div>
+          <ul class="rules"><li data-rule="len">حداقل ۸ کاراکتر</li><li data-rule="mix">شامل حرف و عدد</li></ul>
+          <p class="field__err" data-err="password"></p></div>
+        <div class="field"><label for="r-confirm">تکرار رمز عبور</label>
+          <div class="pw"><input class="input" id="r-confirm" name="confirm" type="password" autocomplete="new-password"><button type="button" class="pw__toggle" data-toggle-pass aria-pressed="false">نمایش</button></div>
+          <p class="field__err" data-err="confirm"></p></div>
+        <div class="actionbar"><button class="btn btn--signal btn--block" type="submit">تغییر رمز عبور <span class="arr" aria-hidden="true">←</span></button></div>
+      </form>
+
+      <!-- موفقیت -->
+      <form class="view" data-view="done" novalidate hidden>
+        <span class="eyebrow">انجام شد</span>
+        <h1 tabindex="-1" data-done-title>خوش آمدی</h1>
+        <p class="lead" data-done-text></p>
+        <div class="actionbar"><a class="btn btn--signal btn--block" data-done-link href="customer-profile.html">رفتن به حساب من <span class="arr" aria-hidden="true">←</span></a></div>
+      </form>
+
+    </div>
+  </section>
+
+  <aside class="auth__art" aria-hidden="true">
+    <div class="art__top"><span class="code">ACCESS / 001</span><span>حساب مشتری</span></div>
+    <div class="art__mid">
+      <h2>دقت،<br>مسئلهٔ چند<br>میلی‌متر است.</h2>
+      <ul>
+        <li><span class="code">01</span>رزرو سریع‌تر، بدون وارد کردن دوبارهٔ اطلاعات</li>
+        <li><span class="code">02</span>تاریخچهٔ برش‌ها و آرایشگر مورد علاقه</li>
+        <li><span class="code">03</span>کد تخفیف اختصاصی اعضا</li>
+      </ul>
+    </div>
+    <div class="art__word">HUGO</div>
+  </aside>
+</main>
+<footer class="auth-foot">
+  <span>© ۲۰۲۶ Hugo Barbershop</span>
+  <nav aria-label="پیوندهای حقوقی و تماس">
+    <!-- TODO: لینک صفحه‌های قوانین و حریم خصوصی و ایمیل/تلفن واقعی -->
+    <a href="#">قوانین</a><a href="#">حریم خصوصی</a><a class="ltr" href="mailto:info@hugobarbershop.example">info@hugobarbershop.example</a>
+  </nav>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

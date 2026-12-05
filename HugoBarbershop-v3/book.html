@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رزرو صندلی — Hugo Barbershop</title>
+<meta name="description" content="خدمت، آرایشگر و زمانت را انتخاب کن.">
+<meta name="requires-auth" content="1">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="">
+<nav class="nav" aria-label="منوی اصلی">
+  <a class="brand" href="index.html" aria-label="Hugo Barbershop"><img src="images/logo.jpg" alt=""><b>HUGO</b></a>
+  <div class="nav__links"><a href="cuts.html">فهرست</a><a href="services.html">خدمات</a><a href="barbers.html">آرایشگران</a><a href="studio.html">استودیو</a></div>
+  <div class="nav__end"><a class="nav__hint" href="customer-profile.html">حساب من</a><a class="nav__hint nav__hint--long" href="book.html">صندلی بعدی / بررسی زمان‌ها</a><a class="btn" href="book.html">رزرو ←</a>
+    <button class="burger" aria-label="منو" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
+</nav>
+<div class="menu" id="menu"><ol><li><a href="index.html"><span>۰۱</span>خانه</a></li><li><a href="cuts.html"><span>۰۲</span>فهرست</a></li><li><a href="services.html"><span>۰۳</span>خدمات</a></li><li><a href="barbers.html"><span>۰۴</span>آرایشگران</a></li><li><a href="studio.html"><span>۰۵</span>استودیو</a></li><li><a href="book.html"><span>۰۶</span>رزرو</a></li><li><a href="customer-profile.html"><span>۰۷</span>حساب من</a></li></ol>
+  <div class="menu__meta"><span>وضعیت سیستم / باز</span><span>صندلی بعدی / رزرو آنلاین</span></div></div>
+<main class="sec">
+  <div class="bk-hero"><div><span class="eyebrow">Hugo / نوبت‌دهی / ۰۰۱</span><h1 class="display">رزرو صندلی</h1><p class="lead">خدمت، آرایشگر و زمانت را انتخاب کن</p></div>
+    <div class="bk-prov"><span class="label">ارائه‌دهندهٔ رزرو</span><b>سامانه رزرو هوگو / زنده</b><small>دسترسی و تأییدیهٔ واقعی</small></div></div>
+  <div class="bk-bar" data-bar><i class="on"></i><i></i><i></i><i></i><i></i></div>
+
+  <section class="bk-step"><span class="label">مرحلهٔ ۰۱ / ۰۵</span><h2>خدمتت را انتخاب کن</h2><div class="bk-grid bk-grid--2" data-group="service"><p class="bk-note">در حال دریافت خدمات...</p></div></section>
+  <section class="bk-step"><span class="label">مرحلهٔ ۰۲ / ۰۵</span><h2>آرایشگرت را انتخاب کن</h2><div class="bk-grid bk-grid--4" data-group="barber"><p class="bk-note">در حال دریافت آرایشگران...</p></div></section>
+  <section class="bk-step"><span class="label">مرحلهٔ ۰۳ / ۰۵</span><h2>تاریخ را انتخاب کن</h2><p class="bk-note" style="margin-bottom:20px">تاریخ‌ها و زمان‌های زنده در سامانه رزرو هوگو مدیریت می‌شوند</p><div class="bk-grid bk-grid--6" data-group="date"><p class="bk-note">ابتدا خدمت و آرایشگر را انتخاب کن.</p></div></section>
+  <section class="bk-step"><span class="label">مرحلهٔ ۰۴ / ۰۵</span><h2>ساعت را انتخاب کن</h2><p class="bk-note" style="margin-bottom:20px">وضعیت‌های آزاد و پر / تأیید نهایی در سامانه رزرو هوگو</p><div class="bk-grid bk-grid--3" data-group="time"><p class="bk-note">ابتدا تاریخ را انتخاب کن.</p></div></section>
+  <section class="bk-step"><span class="label">مرحلهٔ ۰۵ / ۰۵</span><h2>اطلاعات و تأیید</h2>
+    <div class="bk-det"><div><h3>پرداخت و ثبت نهایی نوبت</h3>
+      <p class="lead" style="margin-bottom:18px">رزرو مستقیماً در حساب شما ثبت می‌شود. درگاه بانکی در حال حاضر فعال نیست.</p>
+      <label class="bk-note" for="booking-payment-method">روش پرداخت</label>
+      <select id="booking-payment-method" data-payment-method><option value="card_transfer">کارت‌به‌کارت و ارسال رسید</option><option value="wallet">پرداخت از کیف پول</option></select>
+      <label class="bk-note" for="booking-payment-option">مبلغ پرداخت</label>
+      <select id="booking-payment-option" data-payment-option><option value="full">پرداخت کامل</option><option value="deposit" data-deposit-option hidden>پرداخت بیعانه</option></select>
+      <p class="bk-note" data-wallet-hint></p>
+      <label class="bk-note" for="booking-note">توضیحات (اختیاری)</label><textarea id="booking-note" data-customer-note rows="3" maxlength="1000"></textarea>
+      <button class="btn btn--signal" type="button" data-submit-booking>ثبت نهایی نوبت ←</button>
+      <div data-booking-result role="status" aria-live="polite"></div>
+      <div data-receipt-panel hidden><label class="bk-note" for="booking-receipt">تصویر رسید پرداخت</label><input id="booking-receipt" type="file" accept="image/jpeg,image/png,image/webp" data-booking-receipt><button class="btn" type="button" data-upload-receipt>ارسال رسید برای بررسی</button><p data-receipt-result role="status"></p></div>
+    </div>
+      <div class="bk-sum" aria-live="polite"><span class="label" style="color:var(--muted-dk)">خلاصه نوبت</span>
+        <div><span>خدمت</span><b data-sum="service">—</b></div><div><span>آرایشگر</span><b data-sum="barber">—</b></div>
+        <div><span>تاریخ و ساعت</span><b data-sum="when">—</b></div><div><span>مدت</span><b data-sum="dur">—</b></div>
+        <div><span>قیمت</span><b data-sum="price">—</b></div><em>اطلاعات نهایی از سرور دریافت می‌شود</em></div></div></section>
+  <section class="bk-final"><span class="label">رزرو مستقیم</span><h2>نوبت خود را ثبت کنید.</h2>
+    <p>پس از انتخاب خدمت، آرایشگر، تاریخ و ساعت، روش پرداخت را مشخص و رزرو را ثبت کنید.</p>
+    <button class="btn" type="button" data-submit-booking>ثبت نهایی نوبت ↖</button></section>
+</main>
+<section class="cta">
+  <div class="cta__top"><h2>برش بعدی<br>از اینجا شروع می‌شود</h2><a class="btn btn--signal" href="book.html">رزرو صندلی ←</a></div>
+  <div class="cta__cols">
+    <div><span>استودیو / ۰۱</span>استودیوی اصلی<br><a class="ltr" href="https://www.google.com/maps/search/?api=1&query=45+Mercer+Street+New+York+NY+10013" target="_blank" rel="noopener">45 Mercer Street · New York, NY 10013</a></div>
+    <div><span>ساعت کاری</span>دوشنبه تا جمعه ۰۹:۰۰–۱۹:۰۰<br>شنبه ۰۹:۰۰–۱۷:۰۰ / یکشنبه تعطیل</div>
+    <div><span>تماس</span><a class="ltr" href="mailto:info@hugobarbershop.example">info@hugobarbershop.example</a></div>
+  </div>
+  <div class="cta__word" aria-hidden="true">HUGO</div>
+</section>
+<div class="foot"><b>سامانهٔ آرایشگری / ۰۰۱</b><span>وضعیت: آنلاین / نسخه ۰۱ / © ۲۰۲۶</span></div>
+<div class="live"><span>زمان محلی / <b data-time>—</b></span><span>© ۲۰۲۶ Hugo Barbershop</span></div>
+<div class="progress" aria-hidden="true"><span>سیستم / <b data-pct>۰٪</b></span><progress max="100" value="0"></progress></div>
+<div class="signal-bar"><span>صندلی بعدی / رزرو آنلاین</span><a class="btn btn--signal btn--sm" href="book.html">رزرو ←</a></div>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/auth-guard.js"></script><script src="js/main.js"></script><script src="js/book.js"></script>
+</body>
+</html>
