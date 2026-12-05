@@ -30,7 +30,7 @@
 .site-header-brand{display:none;color:#fff;text-decoration:none;font-family:"Switzer","Pinar",sans-serif;font-size:18px;font-weight:500;letter-spacing:.01em;white-space:nowrap;line-height:1}
 .hugo-site-header .topbar-user{margin-inline-start:0;margin-inline-end:auto}
 .hugo-site-header .topbar-actions{gap:10px}
-.hugo-site-header .mobile-menu-btn{display:none;width:44px;height:44px;padding:0;border:1px solid #ffffff30!important;border-radius:8px;background:transparent!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:none}
+.hugo-site-header .mobile-menu-btn{display:none;width:44px;height:44px;padding:0;border:1px solid #ffffff30!important;border-radius:8px!important;background:transparent!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:none}
 .hugo-site-header .hugo-menu-line{display:block;width:19px;height:1.5px;border-radius:0;background:#fff;transition:transform .3s ease,opacity .2s ease}
 .hugo-site-header .mobile-menu-btn[aria-expanded="true"] .hugo-menu-line:first-child{transform:translateY(3.75px) rotate(45deg)}
 .hugo-site-header .mobile-menu-btn[aria-expanded="true"] .hugo-menu-line:last-child{transform:translateY(-3.75px) rotate(-45deg)}
