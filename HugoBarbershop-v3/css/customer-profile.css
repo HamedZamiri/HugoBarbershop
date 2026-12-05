@@ -239,6 +239,13 @@
 }
 
 /* Main-site footer wordmark and social row. */
+.footer-cta h2 {
+  margin: 8px 0 4px;
+  color: #fff;
+  font-size: clamp(24px, 3.2vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+}
 .footer-wordmark {
   width: 100%;
   overflow: hidden;
@@ -280,6 +287,9 @@
   display: block;
 }
 @media (max-width: 760px) {
+  .footer-cta h2 {
+    font-size: clamp(22px, 6vw, 32px);
+  }
   .footer-wordmark {
     padding: 8px 0 18px;
     font-size: clamp(38px, 12.5vw, 72px);
