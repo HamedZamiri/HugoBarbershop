@@ -59,3 +59,80 @@
 @media(max-width:760px){.hugo-site-header{min-height:76px;padding:0 18px;gap:12px}.hugo-site-header .site-header-brand{display:inline-flex;font-size:18px;font-weight:500;letter-spacing:.01em;color:#777}.hugo-site-header .topbar-user{margin-inline-start:auto;margin-inline-end:0}.hugo-site-header .topbar-user .avatar,.hugo-site-header .topbar-user .user-meta{display:none}.hugo-site-header .mobile-menu-btn{display:inline-flex}.hugo-site-header .topbar-actions{gap:8px}.hugo-site-footer{margin-top:38px;padding:28px 18px 22px}.footer-cta{align-items:flex-start;flex-direction:column;padding:22px}.footer-cta-actions{width:100%}.footer-button{flex:1;justify-content:space-between}.footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 18px;padding:26px 0}.footer-bottom{align-items:flex-start;flex-direction:column}}
 @media(max-width:380px){.hugo-site-header .site-header-brand{font-size:13px}.hugo-site-header .notification-btn{display:none}.footer-cta h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.hugo-site-header .hugo-menu-line{transition:none}}
+
+
+/* Mobile dropdown navigation — matched to the main Hugo website */
+@media(max-width:760px){
+  .sidebar{
+    position:fixed;
+    top:68px;
+    right:0;
+    left:0;
+    width:100%;
+    height:auto;
+    max-height:0;
+    padding:0 18px;
+    overflow:hidden;
+    visibility:hidden;
+    opacity:0;
+    transform:none;
+    background:#111;
+    border:0;
+    border-bottom:1px solid transparent;
+    box-shadow:none;
+    z-index:45;
+    transition:max-height .4s cubic-bezier(.22,1,.36,1),opacity .25s ease,padding .3s ease,visibility .3s ease,border-color .3s ease;
+  }
+  .sidebar.open{
+    max-height:min(80vh,620px);
+    height:auto;
+    padding:8px 18px 20px;
+    overflow-y:auto;
+    visibility:visible;
+    opacity:1;
+    transform:none;
+    border-bottom-color:#ffffff25;
+  }
+  .sidebar .brand{display:none}
+  .sidebar .side-nav{display:flex;flex-direction:column;gap:0}
+  .sidebar .side-nav .nav-link,
+  .sidebar-home-link .nav-link,
+  .sidebar-bottom .nav-link{
+    min-height:0;
+    padding:15px 0;
+    border:0;
+    border-bottom:1px solid #ffffff18;
+    border-radius:0;
+    background:transparent;
+    color:#fff;
+    font-size:16px;
+    line-height:1.5;
+    text-align:right;
+    transition:color .2s ease,padding .2s ease;
+  }
+  .sidebar .side-nav .nav-link:hover,
+  .sidebar-home-link .nav-link:hover,
+  .sidebar-bottom .nav-link:hover{
+    color:#c2c2c2;
+    padding-right:7px;
+    background:transparent;
+    border-color:#ffffff18;
+  }
+  .sidebar .side-nav .nav-link.active{
+    color:#fff;
+    background:transparent;
+    border-color:#ffffff18;
+  }
+  .sidebar .nav-icon{width:20px;flex:0 0 20px;color:#aaa}
+  .sidebar-home-link{margin:0;padding:0;border:0}
+  .sidebar-bottom{margin:0;padding:0;border:0}
+  .sidebar-bottom p,.sidebar-bottom>i{display:none}
+  .mobile-overlay{display:none!important}
+}
+@media(max-width:600px){
+  .sidebar{top:68px;padding-inline:18px}
+  .sidebar.open{padding-top:8px;padding-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  @media(max-width:760px){.sidebar{transition:none}}
+}
