@@ -139,3 +139,13 @@
 @media(prefers-reduced-motion:reduce){
   @media(max-width:760px){.sidebar{transition:none}}
 }
+
+
+/* Exact main-site brand rendering: the main stylesheet applies font smoothing globally. */
+.hugo-site-header .site-header-brand{
+  font-family:"Switzer","Pinar",sans-serif!important;
+  font-style:normal;
+  font-synthesis:none;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
