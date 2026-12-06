@@ -1019,3 +1019,27 @@ body {
   #page-overview .overview-stat::after{right:15px;bottom:13px;transform:scale(.82);transform-origin:bottom right}
   #page-overview .overview-stat>.btn{justify-self:start;width:auto}
 }
+
+
+/* Correct physical alignment for RTL cards and remove the lime decoration. */
+#page-overview .overview-stat>.btn{
+  justify-self:end !important;
+  margin-inline-start:0;
+  margin-inline-end:0;
+}
+#page-overview .overview-stat:first-child::after{
+  background:
+    linear-gradient(#858585,#858585) 0 25px/12px 17px no-repeat,
+    linear-gradient(#858585,#858585) 18px 17px/12px 25px no-repeat,
+    linear-gradient(#858585,#858585) 36px 5px/12px 37px no-repeat,
+    linear-gradient(#858585,#858585) 54px 27px/12px 15px no-repeat;
+}
+#page-overview .overview-stat:nth-child(2)::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 38'%3E%3Cpath d='M1 27 C28 25 31 8 62 14 S101 25 126 15 S151 7 169 10' fill='none' stroke='%23858585' stroke-width='1.8'/%3E%3C/svg%3E");
+}
+@media(max-width:680px){
+  #page-overview .overview-stat>.btn{
+    justify-self:end !important;
+    width:auto;
+  }
+}
