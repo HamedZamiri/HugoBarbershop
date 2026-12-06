@@ -832,3 +832,120 @@ body {
  .overview-stat-icon{width:40px;height:40px}
  .overview-next-copy{padding:14px}
 }
+
+
+/* Reference-inspired central dashboard layout — monochrome black edition.
+   Scoped to the overview only; header, sidebar, other pages and API markup stay intact. */
+#page-overview{--overview-surface:#191919;--overview-surface-raised:#202020;--overview-line:#353535;--overview-muted:#a3a3a3}
+#page-overview .hero-panel{
+  min-height:228px;
+  border:1px solid var(--overview-line);
+  border-radius:18px;
+  background:#111;
+  isolation:isolate;
+}
+#page-overview .hero-image{
+  position:absolute;inset:0 auto 0 0;width:54%;height:100%;z-index:-1;overflow:hidden;
+}
+#page-overview .hero-image img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
+#page-overview .hero-image::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(17,17,17,0) 0%,rgba(17,17,17,.12) 40%,#111 100%);
+}
+#page-overview .hero-panel::after{content:none}
+#page-overview .hero-content{width:62%;max-width:680px;margin-inline-start:auto;padding:34px clamp(22px,3.5vw,44px);text-align:right}
+#page-overview .eyebrow{color:#aaa}
+#page-overview .hero-content h1{font-size:clamp(23px,2.7vw,32px);line-height:1.65}
+#page-overview .hero-content p{color:#b5b5b5;line-height:2}
+#page-overview .hero-content i{width:34px;height:2px;background:#d7d7d7;margin-top:16px}
+#page-overview #overview-data{gap:15px;margin-top:15px}
+#page-overview .overview-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#page-overview .overview-stat{
+  min-height:145px;padding:20px 21px;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"copy icon" "action action";
+  gap:13px 15px;border:1px solid var(--overview-line);
+  border-radius:16px;background:linear-gradient(145deg,#202020,#171717);
+}
+#page-overview .overview-stat-icon{width:48px;height:48px;background:#2c2c2c;color:#eee;border:1px solid #414141}
+#page-overview .overview-stat-copy{text-align:right}
+#page-overview .overview-stat-copy small{color:#aaa;font-size:12px}
+#page-overview .overview-stat-copy strong{font-size:clamp(21px,2.1vw,27px);font-weight:800}
+#page-overview .overview-stat-copy strong span,#page-overview .overview-stat-copy p{color:#999}
+#page-overview .overview-stat>.btn{justify-self:start;min-height:36px;padding:7px 14px}
+#page-overview .overview-next{
+  direction:ltr;grid-template-columns:minmax(220px,40%) minmax(0,1fr);
+  min-height:180px;border:1px solid var(--overview-line);
+  border-radius:17px;background:#191919;
+}
+#page-overview .overview-next-art{
+  direction:ltr;min-height:180px;position:relative;
+  background:
+    linear-gradient(90deg,rgba(15,15,15,.08) 0%,rgba(15,15,15,.18) 48%,#191919 100%),
+    url("../assets/images/customer-hero.jpg") center 42%/cover no-repeat;
+  color:#eee;
+}
+#page-overview .overview-next-art::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 55%,#191919 100%);
+}
+#page-overview .overview-next-art .ui-icon{display:none}
+#page-overview .overview-next-art span{z-index:1;color:#fff;opacity:.5;text-shadow:0 2px 12px #000}
+#page-overview .overview-next-copy{direction:rtl;padding:21px 24px;gap:9px}
+#page-overview .overview-next-kicker{color:#ddd;font-size:13px}
+#page-overview .overview-next-kicker i{background:#ddd;box-shadow:0 0 0 4px #ffffff18}
+#page-overview .overview-next-title{font-size:clamp(19px,2vw,24px)}
+#page-overview .overview-next-meta{color:#aaa}
+#page-overview .overview-next-bottom>strong{color:#eee}
+#page-overview .overview-next-empty{color:#aaa;line-height:2}
+#page-overview .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#page-overview .quick-card{
+  min-height:145px;padding:20px 12px;border:1px solid var(--overview-line);
+  border-radius:14px;background:linear-gradient(145deg,#202020,#171717);
+}
+#page-overview .quick-card:hover{background:#242424;border-color:#555}
+#page-overview .quick-card .quick-icon{width:42px;height:42px;margin-bottom:8px;background:#2b2b2b;color:#eee;border:1px solid #414141}
+#page-overview .quick-card strong{font-size:13px}
+#page-overview .quick-card small{color:#999;font-size:11px}
+#page-overview .quick-card b{color:#bbb}
+#page-overview .section-block{margin-top:27px}
+#page-overview .section-heading{margin-bottom:13px}
+#page-overview .section-heading h2{font-size:16px}
+#page-overview .section-heading i{background:#ddd}
+#page-overview .support-strip{
+  margin-top:18px;padding:19px 22px;border:1px solid var(--overview-line);
+  border-radius:16px;background:linear-gradient(105deg,#202020,#171717);
+}
+#page-overview .support-icon{width:48px;height:48px;background:#2b2b2b;color:#eee;border:1px solid #414141}
+#page-overview .support-strip p{color:#aaa;line-height:1.9}
+#page-overview .support-strip .btn-primary{background:#eee;color:#111}
+@media(max-width:900px){
+  #page-overview .hero-panel{min-height:210px}
+  #page-overview .overview-stats{gap:11px}
+  #page-overview .overview-stat{padding:17px}
+  #page-overview .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  #page-overview .hero-panel{min-height:205px}
+  #page-overview .hero-image{width:49%}
+  #page-overview .hero-image::after{background:linear-gradient(90deg,rgba(17,17,17,.05),rgba(17,17,17,.32) 38%,#111 100%)}
+  #page-overview .hero-content{width:75%;padding:24px 17px 24px 12px}
+  #page-overview .hero-content h1{font-size:clamp(19px,5vw,23px);line-height:1.75}
+  #page-overview .hero-content p{font-size:11px;line-height:1.9}
+  #page-overview .overview-stats{grid-template-columns:minmax(0,1fr);gap:10px}
+  #page-overview .overview-stat{min-height:125px;padding:15px 16px}
+  #page-overview .overview-next{grid-template-columns:minmax(0,1fr)}
+  #page-overview .overview-next-art{min-height:120px}
+  #page-overview .overview-next-art::after{background:linear-gradient(180deg,transparent 35%,#191919 100%)}
+  #page-overview .overview-next-copy{padding:17px}
+  #page-overview .overview-next-copy>.btn{width:100%}
+  #page-overview .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #page-overview .quick-card{min-height:132px;padding:14px 8px}
+  #page-overview .support-strip{padding:17px}
+}
+@media(max-width:380px){
+  #page-overview .hero-content{width:79%;padding-inline:13px 10px}
+  #page-overview .hero-content h1{font-size:18px}
+  #page-overview .hero-content p{font-size:10px}
+  #page-overview .quick-grid{grid-template-columns:minmax(0,1fr)}
+}
