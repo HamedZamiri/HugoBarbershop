@@ -367,3 +367,106 @@
 .record-meta .ui-icon { width: 15px; height: 15px; margin-inline-end: 3px; }
 .btn .ui-icon { width: 16px; height: 16px; }
 .transaction-icon .ui-icon { width: 19px; height: 19px; }
+
+
+/* Mobile customer portal: show the same Untitled UI icons in the dropdown menu. */
+@media (max-width: 760px) {
+  .sidebar .nav-icon {
+    display: inline-flex !important;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    color: #c5c5c5;
+    font-size: 0;
+  }
+  .sidebar .nav-icon .ui-icon {
+    width: 19px;
+    height: 19px;
+  }
+  .sidebar .side-nav .nav-link,
+  .sidebar-home-link .nav-link,
+  .sidebar-bottom .nav-link {
+    gap: 12px;
+  }
+
+  /* Keep the footer aligned with the actual mobile content gutters. */
+  .hugo-site-footer {
+    margin: 38px -15px 0;
+    padding: 28px 15px 22px;
+    min-width: 0;
+    width: auto;
+  }
+  .footer-cta,
+  .footer-cta > *,
+  .footer-cta-actions,
+  .footer-columns,
+  .footer-columns section,
+  .footer-bottom {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .footer-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .footer-button {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Prevent long labels and flex/grid children from widening the viewport. */
+  .main-column,
+  .content,
+  .page,
+  .section-block,
+  .record-card,
+  .record-main,
+  .record-main > *,
+  .record-side,
+  .transaction-info,
+  .transaction-info > div,
+  .history-row,
+  .contact-panel,
+  .support-strip {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .record-title,
+  .record-meta,
+  .record-sub,
+  .attempt-row,
+  .transaction-info strong,
+  .transaction-info small,
+  .footer-columns p,
+  .footer-columns a {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .attempt-row {
+    flex-wrap: wrap;
+  }
+  .transaction-info {
+    flex: 1 1 auto;
+  }
+  .transaction-amount {
+    flex: 0 0 auto;
+    max-width: 42%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+@supports not (overflow: clip) {
+  html,
+  body { overflow-x: hidden; }
+}
