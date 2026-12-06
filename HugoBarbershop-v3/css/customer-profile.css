@@ -1147,7 +1147,7 @@ body {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
-    object-position: 58% center !important;
+    object-position: 42% center !important;
   }
   #page-overview .hero-image::after {
     background: linear-gradient(
