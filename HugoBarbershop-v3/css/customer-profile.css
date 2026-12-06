@@ -360,3 +360,10 @@
 .support-icon .ui-icon { width: 22px; height: 22px; }
 .support-strip .btn b .ui-icon { width: 16px; height: 16px; }
 .contact-panel .btn .ui-icon { width: 17px; height: 17px; margin-inline-end: 5px; }
+
+
+/* Icon sizing for dynamically rendered customer dashboard content. */
+.record-title .ui-icon { width: 18px; height: 18px; margin-inline-end: 4px; }
+.record-meta .ui-icon { width: 15px; height: 15px; margin-inline-end: 3px; }
+.btn .ui-icon { width: 16px; height: 16px; }
+.transaction-icon .ui-icon { width: 19px; height: 19px; }
