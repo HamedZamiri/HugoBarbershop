@@ -316,3 +316,17 @@
 @media (prefers-reduced-motion: reduce) {
   .footer-socials a { transition: none; }
 }
+
+
+/* Hide the mobile sidebar scrollbar to match the main-site menu, while keeping scrolling enabled. */
+@media (max-width: 760px) {
+  .sidebar.open {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .sidebar.open::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
