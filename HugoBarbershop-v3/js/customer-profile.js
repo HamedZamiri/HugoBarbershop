@@ -120,7 +120,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function updateUserHeader() {
-    const name = fullName(); $('#greeting').textContent = `سلام، ${name}`;
+    const name = fullName(); $('#greeting').textContent = `سلام، ${name}`; $('#hero-greeting').textContent = `خوش برگشتی، ${name}`;
     $('#user-phone').textContent = state.data?.user?.phone || 'حساب مشتری HUGO Barbershop';
     $('#user-avatar').textContent = name.split(/\s+/).filter(Boolean).slice(0,2).map(p => p[0]).join(' ') || 'H';
   }
