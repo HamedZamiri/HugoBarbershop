@@ -906,3 +906,21 @@ body {
   .main-column .hero-image::after{background:linear-gradient(180deg,rgba(16,14,12,0) 0%,rgba(16,14,12,.45) 42%,#100e0c 100%)}
   .main-column .overview-next-art:after{background:linear-gradient(180deg,transparent 35%,#211b15 100%)}
 }
+
+
+/* Preserve the existing site header exactly; the reference changes apply below it only. */
+.main-column .topbar{
+  background:rgba(17,17,17,.94);
+  border-bottom-color:var(--line);
+  color:var(--text);
+}
+.main-column .avatar{background:#242424;border-color:#444;color:#f5f5f5}
+.main-column .user-meta span{color:var(--muted)}
+.main-column .site-header-brand{color:#fff}
+.main-column .icon-btn{background:#1b1b1b;border-color:var(--line-strong);color:#ddd}
+.main-column .icon-btn:hover{background:#2a2a2a;border-color:#666}
+.main-column .notification-btn>span{background:#ddd}
+.main-column .notification-popover{background:#222;color:#f5f5f5;border-color:#414141;box-shadow:0 12px 35px #0008}
+@media(max-width:680px){
+  .main-column .topbar{background:rgba(17,17,17,.94)}
+}
