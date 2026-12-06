@@ -1133,6 +1133,15 @@ body {
     background: #111;
   }
 
+  /* Extend the fade beyond the photo while preserving the photo's current size. */
+  #page-overview .hero-image {
+    width: 78%;
+  }
+
+  #page-overview .hero-image img {
+    width: 69.23%;
+  }
+
   #page-overview .hero-content {
     width: 70%;
     max-width: 760px;
@@ -1155,13 +1164,12 @@ body {
     background: linear-gradient(
       90deg,
       rgba(0,0,0,0) 0%,
-      rgba(0,0,0,.008) 30%,
-      rgba(0,0,0,.02) 44%,
-      rgba(0,0,0,.045) 56%,
-      rgba(0,0,0,.09) 68%,
-      rgba(0,0,0,.17) 78%,
-      rgba(0,0,0,.31) 88%,
-      rgba(0,0,0,.56) 96%,
+      rgba(0,0,0,.008) 32%,
+      rgba(0,0,0,.025) 43%,
+      rgba(0,0,0,.07) 54%,
+      rgba(0,0,0,.16) 62%,
+      rgba(0,0,0,.34) 67%,
+      #111 70%,
       #111 100%
     );
   }
