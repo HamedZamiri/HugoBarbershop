@@ -1096,3 +1096,57 @@ body {
   #page-overview .hero-content{padding:36px 21px 18px}
   #page-overview .hero-content h1{font-size:18px}
 }
+
+
+/* Restore the original mobile hero treatment; shift only the photo crop slightly right. */
+@media(max-width:680px){
+  #page-overview .hero-panel{
+    min-height:205px;
+    align-items:stretch;
+  }
+  #page-overview .hero-image{
+    inset:0 auto 0 10px;
+    width:52%;
+    height:100%;
+    z-index:-1;
+  }
+  #page-overview .hero-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:72% 38%;
+  }
+  #page-overview .hero-image::after{
+    background:linear-gradient(90deg,rgba(17,17,17,.05),rgba(17,17,17,.32) 38%,#111 100%);
+  }
+  #page-overview .hero-content{
+    z-index:1;
+    width:75%;
+    max-width:680px;
+    margin-inline-start:auto;
+    padding:24px 17px 24px 12px;
+    text-align:right;
+  }
+  #page-overview .hero-content .eyebrow,
+  #page-overview .hero-content p,
+  #page-overview .hero-content>i{
+    display:block;
+  }
+  #page-overview .hero-content h1{
+    display:block;
+    width:auto;
+    margin:0;
+    font-size:clamp(19px,5vw,23px);
+    line-height:1.75;
+  }
+  #page-overview .hero-content p{
+    font-size:11px;
+    line-height:1.9;
+  }
+}
+@media(max-width:380px){
+  #page-overview .hero-image{inset-inline-start:8px;width:53%}
+  #page-overview .hero-content{width:79%;padding:24px 13px 24px 10px}
+  #page-overview .hero-content h1{font-size:18px}
+  #page-overview .hero-content p{font-size:10px}
+}
