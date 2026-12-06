@@ -1136,6 +1136,7 @@ body {
   /* Keep the photo flush to the left; extend only the fade into the black area. */
   #page-overview .hero-image {
     width: 54%;
+    overflow: visible;
   }
 
   #page-overview .hero-image img {
