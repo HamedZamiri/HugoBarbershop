@@ -1130,7 +1130,7 @@ body {
 /* Desktop hero text alignment only; mobile rules remain untouched. */
 @media (min-width: 681px) {
   #page-overview .hero-panel {
-    background: linear-gradient(145deg, #202020 0%, #171717 100%);
+    background: #111;
   }
 
   #page-overview .hero-content {
@@ -1154,15 +1154,15 @@ body {
   #page-overview .hero-image::after {
     background: linear-gradient(
       90deg,
-      rgba(23,23,23,0) 0%,
-      rgba(23,23,23,.015) 24%,
-      rgba(23,23,23,.04) 38%,
-      rgba(23,23,23,.09) 50%,
-      rgba(23,23,23,.17) 62%,
-      rgba(23,23,23,.29) 73%,
-      rgba(23,23,23,.46) 84%,
-      rgba(23,23,23,.68) 93%,
-      #171717 100%
+      rgba(0,0,0,0) 0%,
+      rgba(0,0,0,.015) 24%,
+      rgba(0,0,0,.04) 38%,
+      rgba(0,0,0,.09) 50%,
+      rgba(0,0,0,.18) 62%,
+      rgba(0,0,0,.32) 74%,
+      rgba(0,0,0,.52) 86%,
+      rgba(0,0,0,.76) 95%,
+      #111 100%
     );
   }
 }
