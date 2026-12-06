@@ -67,6 +67,7 @@
     async logout() { if (window.HugoAPI && typeof window.HugoAPI.logout === 'function') return window.HugoAPI.logout(); try { await request('/auth/customer/logout/', { method: 'POST', body: {} }); } finally { accessToken = null; } }
   };
 
+  function iconSvg(name, className = '') { return `<svg class="ui-icon ${className}" aria-hidden="true" focusable="false"><use href="assets/icons/untitled-ui-line.svg#${name}"></use></svg>`; }
   function esc(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch])); }
   function fa(value) { return String(value ?? '').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]); }
   function money(value) { return `${new Intl.NumberFormat('fa-IR').format(Number(value || 0))} تومان`; }
@@ -128,11 +129,11 @@
     const all = state.data.appointments || []; const upcoming = sortedByDate(all.filter(a => active(a) && new Date(a.starts_at).getTime() >= Date.now()), 'starts_at');
     const next = upcoming[0]; const latest = all[0];
     $('#overview-data').innerHTML = `
-      <section class="panel record-card" style="margin-top:18px"><div class="record-main"><div><div class="record-title">● نوبت بعدی شما</div>${next ? `<h2 class="record-title">✂ ${esc(next.service_name_snapshot || next.service || 'خدمت')}</h2><div class="record-meta"><span>${esc(dateTime(next.starts_at))}</span><span>آرایشگر: ${esc(next.barber_name || 'تعیین‌نشده')}</span></div>` : `<p class="record-sub">نوبت آینده‌ای ثبت نشده است. پس از ثبت رزرو جدید، جزئیات نوبت بعدی شما در اینجا نمایش داده می‌شود.</p>`}</div>${next ? badge(next.status) : ''}</div>${next ? `<div class="record-actions"><button class="btn btn-primary" data-page="appointments">مشاهده جزئیات ←</button></div>` : ''}</section>
+      <section class="panel record-card" style="margin-top:18px"><div class="record-main"><div><div class="record-title">\${iconSvg('calendar-check-01')} نوبت بعدی شما</div>${next ? `<h2 class="record-title">✂ ${esc(next.service_name_snapshot || next.service || 'خدمت')}</h2><div class="record-meta"><span>${esc(dateTime(next.starts_at))}</span><span>آرایشگر: ${esc(next.barber_name || 'تعیین‌نشده')}</span></div>` : `<p class="record-sub">نوبت آینده‌ای ثبت نشده است. پس از ثبت رزرو جدید، جزئیات نوبت بعدی شما در اینجا نمایش داده می‌شود.</p>`}</div>${next ? badge(next.status) : ''}</div>${next ? `<div class="record-actions"><button class="btn btn-primary" data-page="appointments">مشاهده جزئیات \${iconSvg('arrow-left')}</button></div>` : ''}</section>
       <section class="quick-grid" style="margin-top:14px;grid-template-columns:repeat(3,minmax(0,1fr))">
-        <article class="panel record-card"><small class="record-sub">موجودی کیف پول</small><h2 class="record-title">${esc(money(state.data.wallet?.balance))}</h2><button class="btn btn-primary" data-action="open-topup">＋ شارژ کیف پول</button></article>
-        <article class="panel record-card"><small class="record-sub">نوبت‌های آینده / کل</small><h2 class="record-title">${fa(upcoming.length)} نوبت <small class="record-sub">از ${fa(all.length)} کل</small></h2><button class="btn btn-secondary" data-page="appointments">مشاهده همه ←</button></article>
-        <article class="panel record-card"><small class="record-sub">آخرین وضعیت پرداخت</small><h2 class="record-title">${esc(latest ? (PAYMENT[latest.payment_status] || latest.payment_status) : 'پرداختی ثبت نشده')}</h2><button class="btn btn-secondary" data-page="payments">پرداخت‌ها و رسیدها ←</button></article>
+        <article class="panel record-card"><small class="record-sub">موجودی کیف پول</small><h2 class="record-title">${esc(money(state.data.wallet?.balance))}</h2><button class="btn btn-primary" data-action="open-topup">\${iconSvg('plus')} شارژ کیف پول</button></article>
+        <article class="panel record-card"><small class="record-sub">نوبت‌های آینده / کل</small><h2 class="record-title">${fa(upcoming.length)} نوبت <small class="record-sub">از ${fa(all.length)} کل</small></h2><button class="btn btn-secondary" data-page="appointments">مشاهده همه \${iconSvg('arrow-left')}</button></article>
+        <article class="panel record-card"><small class="record-sub">آخرین وضعیت پرداخت</small><h2 class="record-title">${esc(latest ? (PAYMENT[latest.payment_status] || latest.payment_status) : 'پرداختی ثبت نشده')}</h2><button class="btn btn-secondary" data-page="payments">پرداخت‌ها و رسیدها \${iconSvg('arrow-left')}</button></article>
       </section>`;
   }
 
