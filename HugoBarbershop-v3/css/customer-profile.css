@@ -1129,13 +1129,17 @@ body {
 
 /* Desktop hero text alignment only; mobile rules remain untouched. */
 @media (min-width: 681px) {
+  #page-overview .hero-panel {
+    background: linear-gradient(145deg, #202020 0%, #171717 100%);
+  }
+
   #page-overview .hero-content {
     width: 70%;
     max-width: 760px;
     margin-left: auto;
     margin-right: 0;
     text-align: right;
-    padding-right: clamp(28px, 4vw, 52px);
+    padding-right: clamp(18px, 2.8vw, 36px);
     padding-left: 28px;
   }
 
@@ -1146,17 +1150,17 @@ body {
     color: #b9b9b9;
   }
 
-  /* Softer desktop image fade: spread the transition instead of a hard dark edge. */
+  /* Softer fade, ending in the same charcoal tone as the surrounding cards. */
   #page-overview .hero-image::after {
     background: linear-gradient(
       90deg,
-      rgba(17,17,17,0) 0%,
-      rgba(17,17,17,.03) 20%,
-      rgba(17,17,17,.10) 38%,
-      rgba(17,17,17,.24) 55%,
-      rgba(17,17,17,.48) 70%,
-      rgba(17,17,17,.76) 86%,
-      #111 100%
+      rgba(23,23,23,0) 0%,
+      rgba(23,23,23,.03) 20%,
+      rgba(23,23,23,.10) 38%,
+      rgba(23,23,23,.24) 55%,
+      rgba(23,23,23,.48) 70%,
+      rgba(23,23,23,.78) 86%,
+      #171717 100%
     );
   }
 }
