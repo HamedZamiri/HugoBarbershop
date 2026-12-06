@@ -1125,6 +1125,20 @@ body {
   #page-overview .hero-content p { font-size: 10px; }
 }
 
+
+
+/* Desktop hero text alignment only; mobile rules remain untouched. */
+@media (min-width: 681px) {
+  #page-overview .hero-content {
+    width: 70%;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: 0;
+    text-align: right;
+    padding-right: clamp(28px, 4vw, 52px);
+    padding-left: 28px;
+  }
+}
 /* Mobile hero: photo on the physical LEFT, black fade toward the RIGHT. */
 @media (max-width: 680px) {
   #page-overview .hero-panel {
