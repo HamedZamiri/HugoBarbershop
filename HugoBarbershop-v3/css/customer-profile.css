@@ -1150,3 +1150,82 @@ body {
   #page-overview .hero-content h1{font-size:18px}
   #page-overview .hero-content p{font-size:10px}
 }
+
+
+/* Final mobile hero correction: preserve split layout and gradient; move only the image crop. */
+@media (max-width:680px){
+  #page-overview .hero-panel{
+    min-height:205px;
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    align-items:center;
+  }
+  #page-overview .hero-image{
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:0 !important;
+    right:auto !important;
+    inset-inline-start:auto !important;
+    inset-inline-end:auto !important;
+    width:49% !important;
+    height:100%;
+    z-index:0 !important;
+    overflow:hidden;
+  }
+  #page-overview .hero-image img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:72% 38%;
+  }
+  #page-overview .hero-image::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,
+      rgba(17,17,17,.02) 0%,
+      rgba(17,17,17,.18) 35%,
+      rgba(17,17,17,.78) 78%,
+      #171717 100%) !important;
+  }
+  #page-overview .hero-content{
+    position:relative;
+    z-index:1 !important;
+    width:76% !important;
+    max-width:680px;
+    margin-left:0 !important;
+    margin-right:auto !important;
+    padding:25px 17px 25px 12px !important;
+    text-align:right;
+  }
+  #page-overview .hero-content .eyebrow,
+  #page-overview .hero-content p,
+  #page-overview .hero-content>i{display:block !important}
+  #page-overview .hero-content h1{
+    display:block;
+    width:auto;
+    margin:7px 0 3px;
+    font-size:clamp(19px,5vw,23px);
+    line-height:1.75;
+  }
+  #page-overview .hero-content p{font-size:11px;line-height:1.95}
+  #page-overview .hero-content i{margin-top:12px}
+}
+@media(max-width:380px){
+  #page-overview .hero-image{
+    left:0 !important;
+    right:auto !important;
+    inset-inline-start:auto !important;
+    inset-inline-end:auto !important;
+    width:49% !important;
+  }
+  #page-overview .hero-content{
+    width:79% !important;
+    padding:24px 13px 24px 10px !important;
+  }
+  #page-overview .hero-content h1{font-size:18px}
+  #page-overview .hero-content p{font-size:10px}
+}
