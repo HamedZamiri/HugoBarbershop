@@ -949,3 +949,16 @@ body {
   #page-overview .hero-content p{font-size:10px}
   #page-overview .quick-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+ 
+/* Keep the overview-data mount transparent after its loading state is replaced. */
+#page-overview #overview-data{
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  padding:0;
+  margin-top:15px;
+  color:inherit;
+  text-align:initial;
+}
