@@ -126,14 +126,58 @@
   }
 
   function renderOverview() {
-    const all = state.data.appointments || []; const upcoming = sortedByDate(all.filter(a => active(a) && new Date(a.starts_at).getTime() >= Date.now()), 'starts_at');
-    const next = upcoming[0]; const latest = all[0];
+    const all = state.data.appointments || [];
+    const upcoming = sortedByDate(
+      all.filter(a => active(a) && new Date(a.starts_at).getTime() >= Date.now()),
+      'starts_at'
+    );
+    const next = upcoming[0];
+    const balance = Number(state.data.wallet?.balance || 0);
+
     $('#overview-data').innerHTML = `
-      <section class="panel record-card" style="margin-top:18px"><div class="record-main"><div><div class="record-title">${iconSvg('calendar-check-01')} نوبت بعدی شما</div>${next ? `<h2 class="record-title">${iconSvg('scissors-01')} ${esc(next.service_name_snapshot || next.service || 'خدمت')}</h2><div class="record-meta"><span>${esc(dateTime(next.starts_at))}</span><span>آرایشگر: ${esc(next.barber_name || 'تعیین‌نشده')}</span></div>` : `<p class="record-sub">نوبت آینده‌ای ثبت نشده است. پس از ثبت رزرو جدید، جزئیات نوبت بعدی شما در اینجا نمایش داده می‌شود.</p>`}</div>${next ? badge(next.status) : ''}</div>${next ? `<div class="record-actions"><button class="btn btn-primary" data-page="appointments">مشاهده جزئیات ${iconSvg('arrow-left')}</button></div>` : ''}</section>
-      <section class="quick-grid overview-quick-grid" style="margin-top:14px">
-        <article class="panel record-card"><small class="record-sub">موجودی کیف پول</small><h2 class="record-title">${esc(money(state.data.wallet?.balance))}</h2><button class="btn btn-primary" data-action="open-topup">${iconSvg('plus')} شارژ کیف پول</button></article>
-        <article class="panel record-card"><small class="record-sub">نوبت‌های آینده / کل</small><h2 class="record-title">${fa(upcoming.length)} نوبت <small class="record-sub">از ${fa(all.length)} کل</small></h2><button class="btn btn-secondary" data-page="appointments">مشاهده همه ${iconSvg('arrow-left')}</button></article>
-        <article class="panel record-card"><small class="record-sub">آخرین وضعیت پرداخت</small><h2 class="record-title">${esc(latest ? (PAYMENT[latest.payment_status] || latest.payment_status) : 'پرداختی ثبت نشده')}</h2><button class="btn btn-secondary" data-page="payments">پرداخت‌ها و رسیدها ${iconSvg('arrow-left')}</button></article>
+      <section class="overview-stats" aria-label="خلاصه حساب">
+        <article class="overview-stat panel">
+          <span class="overview-stat-icon">${iconSvg('calendar')}</span>
+          <div class="overview-stat-copy">
+            <small>نوبت‌های آینده</small>
+            <strong>${fa(upcoming.length)} <span>نوبت</span></strong>
+            <p>رزروهای فعال حساب شما</p>
+          </div>
+          <button class="btn btn-secondary" type="button" data-page="appointments">مشاهده همه ${iconSvg('arrow-left')}</button>
+        </article>
+        <article class="overview-stat panel">
+          <span class="overview-stat-icon">${iconSvg('wallet-01')}</span>
+          <div class="overview-stat-copy">
+            <small>موجودی کیف پول</small>
+            <strong>${esc(money(balance))}</strong>
+            <p>اعتبار قابل استفاده شما</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-action="open-topup">${iconSvg('plus')} شارژ کیف پول</button>
+        </article>
+      </section>
+      <section class="overview-next panel" aria-label="نوبت بعدی">
+        <div class="overview-next-art" aria-hidden="true">
+          ${iconSvg('scissors-01')}
+          <span>HUGO</span>
+        </div>
+        <div class="overview-next-copy">
+          <div class="overview-next-kicker"><i></i> نوبت بعدی شما</div>
+          ${next ? `
+            <div class="overview-next-title">${esc(next.service_name_snapshot || next.service || 'خدمت')}</div>
+            <div class="overview-next-meta">
+              <span>${iconSvg('calendar')} ${esc(dateTime(next.starts_at))}</span>
+              <span>${iconSvg('user-01')} آرایشگر: ${esc(next.barber_name || 'تعیین‌نشده')}</span>
+            </div>
+            <div class="overview-next-bottom">
+              ${badge(next.status)}
+              <strong>${esc(money(next.payment_amount))}</strong>
+            </div>
+            <button class="btn btn-primary" type="button" data-page="appointments">مشاهده جزئیات ${iconSvg('arrow-left')}</button>
+          ` : `
+            <p class="overview-next-empty">در حال حاضر نوبت آینده‌ای ثبت نشده است. برای انتخاب زمان مناسب، نوبت جدید رزرو کنید.</p>
+            <a class="btn btn-primary" href="book.html">${iconSvg('plus')} رزرو نوبت</a>
+          `}
+        </div>
       </section>`;
   }
 
