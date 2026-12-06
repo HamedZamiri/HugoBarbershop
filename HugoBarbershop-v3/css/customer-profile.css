@@ -962,3 +962,60 @@ body {
   color:inherit;
   text-align:initial;
 }
+
+
+/* Reference card details: left-aligned actions and subtle decorative graphics. */
+#page-overview .overview-stat{
+  position:relative;
+  overflow:hidden;
+}
+#page-overview .overview-stat-copy,
+#page-overview .overview-stat-icon,
+#page-overview .overview-stat>.btn{
+  position:relative;
+  z-index:2;
+}
+#page-overview .overview-stat>.btn{
+  justify-self:start;
+  align-self:end;
+  margin-top:3px;
+  direction:rtl;
+}
+#page-overview .overview-stat::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  right:22px;
+  bottom:16px;
+  width:150px;
+  height:42px;
+  opacity:.72;
+  pointer-events:none;
+}
+#page-overview .overview-stat:first-child::after{
+  width:76px;
+  height:42px;
+  right:20px;
+  bottom:17px;
+  opacity:.58;
+  background:
+    linear-gradient(#c9d98a,#c9d98a) 0 25px/12px 17px no-repeat,
+    linear-gradient(#c9d98a,#c9d98a) 18px 17px/12px 25px no-repeat,
+    linear-gradient(#c9d98a,#c9d98a) 36px 5px/12px 37px no-repeat,
+    linear-gradient(#c9d98a,#c9d98a) 54px 27px/12px 15px no-repeat;
+  border-radius:5px;
+}
+#page-overview .overview-stat:nth-child(2)::after{
+  width:170px;
+  height:38px;
+  right:20px;
+  bottom:17px;
+  opacity:.7;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 38'%3E%3Cpath d='M1 27 C28 25 31 8 62 14 S101 25 126 15 S151 7 169 10' fill='none' stroke='%23c9d98a' stroke-width='1.8'/%3E%3C/svg%3E");
+}
+@media(max-width:680px){
+  #page-overview .overview-stat::after{right:15px;bottom:13px;transform:scale(.82);transform-origin:bottom right}
+  #page-overview .overview-stat>.btn{justify-self:start;width:auto}
+}
