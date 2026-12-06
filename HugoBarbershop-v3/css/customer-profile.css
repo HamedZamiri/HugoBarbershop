@@ -1138,6 +1138,27 @@ body {
     padding-right: clamp(28px, 4vw, 52px);
     padding-left: 28px;
   }
+
+  /* Keep the returning-customer greeting visible below the main heading. */
+  #page-overview .hero-content #hero-greeting {
+    display: block;
+    margin: 4px 0 0;
+    color: #b9b9b9;
+  }
+
+  /* Softer desktop image fade: spread the transition instead of a hard dark edge. */
+  #page-overview .hero-image::after {
+    background: linear-gradient(
+      90deg,
+      rgba(17,17,17,0) 0%,
+      rgba(17,17,17,.03) 20%,
+      rgba(17,17,17,.10) 38%,
+      rgba(17,17,17,.24) 55%,
+      rgba(17,17,17,.48) 70%,
+      rgba(17,17,17,.76) 86%,
+      #111 100%
+    );
+  }
 }
 /* Mobile hero: photo on the physical LEFT, black fade toward the RIGHT. */
 @media (max-width: 680px) {
