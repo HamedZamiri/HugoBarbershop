@@ -778,3 +778,131 @@ body {
   .overview-stat-icon{width:40px;height:40px}
   .overview-next-copy{padding:14px}
 }
+
+
+/* Warm editorial customer area palette — based on the supplied reference.
+   Sidebar stays untouched; only the main column and its content are restyled. */
+.main-column{
+  --bg:#efe5d9;
+  --panel:#f4eadf;
+  --panel-2:#e8ddcf;
+  --panel-3:#ded2c3;
+  --text:#191613;
+  --muted:#756b60;
+  --muted-2:#968a7e;
+  --line:#e1d5c7;
+  --line-strong:#cfc1b1;
+  --white:#fffaf4;
+  --success:#536b43;
+  --warning:#92712e;
+  color:var(--text);
+  background:var(--bg);
+  min-height:100vh;
+}
+.main-column .topbar{
+  background:rgba(239,229,217,.94);
+  border-bottom-color:#ded2c4;
+  color:#211c17;
+}
+.main-column .avatar{background:#e2d5c5;border-color:#d4c5b3;color:#211c17}
+.main-column .user-meta span{color:#81766b}
+.main-column .site-header-brand{color:#211c17}
+.main-column .icon-btn{background:transparent;border-color:transparent;color:#28221c}
+.main-column .icon-btn:hover{background:#e5d9cb;border-color:#d5c7b7}
+.main-column .notification-btn>span{background:#756b60}
+.main-column .notification-popover{background:#f7eee4;color:#211c17;border-color:#dfd2c3;box-shadow:0 12px 35px #493b2b22}
+.main-column .content{color:var(--text)}
+.main-column .hero-panel{
+  border-color:#171411;
+  background:linear-gradient(110deg,#211c17,#100e0c 72%);
+  box-shadow:0 12px 28px #4c3b2910;
+}
+.main-column .hero-image img{filter:saturate(.62) brightness(.78)}
+.main-column .hero-image::after{
+  background:linear-gradient(90deg,rgba(16,14,12,0) 0%,rgba(16,14,12,.12) 38%,rgba(16,14,12,.82) 76%,#100e0c 100%);
+}
+.main-column .hero-content .eyebrow{color:#c7b9a8}
+.main-column .hero-content h1{color:#fff8ef}
+.main-column .hero-content p{color:#d0c4b7}
+.main-column .hero-content i{background:#c9b9a5}
+.main-column .section-heading h2,.main-column .page-heading h1,
+.main-column .panel h2,.main-column .support-strip h2{color:#211c17}
+.main-column .section-heading i{background:#786b5d}
+.main-column .loading-state,.main-column .empty-state,.main-column .error-state{
+  background:#f4eadf;border-color:#e1d5c7;color:#756b60;
+}
+.main-column .overview-stat,.main-column .overview-next,
+.main-column .panel,.main-column .record-card{
+  background:#f4eadf;border-color:#e0d4c6;color:#211c17;
+  box-shadow:0 7px 20px #493b2908;
+}
+.main-column .overview-stat-icon{background:#e5d9c9;color:#29231d}
+.main-column .overview-stat-copy small,.main-column .overview-stat-copy p{color:#82766a}
+.main-column .overview-stat-copy strong,.main-column .overview-next-title{color:#211c17}
+.main-column .overview-next-art{background:radial-gradient(circle at 30% 25%,#55483b,#211b15 70%);color:#e0d1bf}
+.main-column .overview-next-art:after{background:linear-gradient(90deg,transparent 55%,#211b15 100%)}
+.main-column .overview-next-kicker{color:#625747}
+.main-column .overview-next-kicker i{background:#887b69;box-shadow:0 0 0 4px #887b6920}
+.main-column .overview-next-meta,.main-column .overview-next-empty{color:#766b60}
+.main-column .overview-next-bottom>strong{color:#211c17}
+.main-column .quick-card{
+  background:#e8ddcf;border-color:#dfd2c3;color:#211c17;
+  box-shadow:0 7px 18px #493b2908;
+}
+.main-column .quick-card:hover{background:#e1d5c6;border-color:#cdbfae}
+.main-column .quick-card .quick-icon{background:#e1d5c6;color:#211c17}
+.main-column .quick-card small,.main-column .quick-card b{color:#766b60}
+.main-column .support-strip{background:#f4eadf;border-color:#e0d4c6;color:#211c17}
+.main-column .support-icon{background:#e5d9c9;color:#29231d}
+.main-column .support-strip p,.main-column .contact-panel p{color:#766b60}
+.main-column .btn-primary{background:#211c17;color:#fff8ef;border-color:#211c17}
+.main-column .btn-primary:hover:not(:disabled){background:#3a3128}
+.main-column .btn-secondary{background:#e2d7c8;color:#211c17;border-color:#d4c6b6}
+.main-column .btn-secondary:hover{background:#d9cdbd}
+.main-column .btn-outline{background:transparent;border-color:#cdbfae;color:#29231d}
+.main-column .btn-outline:hover{background:#e8ddcf}
+.main-column .btn-danger{background:#713d38;color:#fff}
+.main-column .page-heading p{color:#786d62}
+.main-column .tabs{background:#e5d9cb;border-color:#d8cbbb}
+.main-column .tab{color:#766b60}
+.main-column .tab.active{background:#211c17;color:#fff8ef}
+.main-column .tab b{color:inherit;opacity:.72}
+.main-column .record-title,.main-column .record-amount{color:#211c17}
+.main-column .record-meta,.main-column .record-sub{color:#786d62}
+.main-column .status{background:#e8ddcf;color:#51483e;border-color:#d8cbbb}
+.main-column .status.success{color:#536b43;background:#e4e9dc;border-color:#cbd5bf}
+.main-column .status.warning{color:#806326;background:#f0e5c9;border-color:#e2d2a9}
+.main-column .status.danger{color:#8b4842;background:#f1dfdb;border-color:#e3c4bd}
+.main-column .record-details{border-color:#ded2c4;color:#756b60}
+.main-column .attempt-list{background:#ece1d4;border-color:#ded2c4}
+.main-column .attempt-list h4{color:#211c17}
+.main-column .attempt-row{border-color:#ded2c4}
+.main-column .wallet-hero{
+  background:linear-gradient(120deg,#e4d8c9,#f2e8dc);
+  border-color:#d8cbbb;color:#211c17;
+}
+.main-column .wallet-hero small,.main-column .wallet-hero p{color:#766b60}
+.main-column .transaction-icon{background:#e8ddcf;color:#29231d}
+.main-column .transaction-row{border-color:#e1d5c7}
+.main-column .transaction-info strong,.main-column .transaction-amount{color:#211c17}
+.main-column .transaction-info small,.main-column .transaction-amount small{color:#786d62}
+.main-column .history-row{border-color:#e1d5c7}
+.main-column .history-row h3{color:#211c17}
+.main-column .history-row p{color:#786d62}
+.main-column .form-panel label{color:#51483e}
+.main-column .form-panel input{
+  background:#fbf5ed;color:#211c17;border-color:#d5c8b9;
+}
+.main-column .form-panel input:focus{border-color:#8b7b68}
+.main-column .form-panel input[readonly]{background:#e8ddcf;color:#756b60}
+.main-column .faq-panel details{border-color:#e1d5c7}
+.main-column .faq-panel summary{color:#211c17}
+.main-column .faq-panel summary:after{color:#766b60}
+.main-column .faq-panel details p{color:#756b60}
+.main-column .contact-panel{background:#f4eadf}
+.main-column .contact-panel h2{color:#211c17}
+@media(max-width:680px){
+  .main-column .topbar{background:rgba(239,229,217,.97)}
+  .main-column .hero-image::after{background:linear-gradient(180deg,rgba(16,14,12,0) 0%,rgba(16,14,12,.45) 42%,#100e0c 100%)}
+  .main-column .overview-next-art:after{background:linear-gradient(180deg,transparent 35%,#211b15 100%)}
+}
