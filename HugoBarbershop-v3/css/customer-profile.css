@@ -470,3 +470,155 @@ body {
   html,
   body { overflow-x: hidden; }
 }
+
+
+/* Mobile-first layout correction: customer dashboard and content pages. */
+@media screen and (max-width: 760px) {
+  .content {
+    width: 100%;
+    max-width: 100%;
+    padding: 18px 12px 24px;
+  }
+  .hero-panel {
+    width: 100%;
+    min-height: 0;
+    align-items: flex-start;
+    border-radius: 16px;
+  }
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 17px;
+  }
+  .hero-content h1 {
+    max-width: 100%;
+    font-size: clamp(19px, 5.5vw, 23px);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  .hero-content p {
+    max-width: 100%;
+    font-size: 11px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+  }
+  .quick-grid,
+  .overview-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .quick-card {
+    min-width: 0;
+    min-height: 132px;
+    padding: 13px 9px;
+    overflow: hidden;
+  }
+  .quick-card strong,
+  .quick-card small {
+    max-width: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .overview-quick-grid > .record-card {
+    min-width: 0;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .overview-quick-grid .record-title {
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+  .overview-quick-grid .record-sub {
+    min-width: 0;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+  .overview-quick-grid .btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 7px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.65;
+    font-size: 11px;
+  }
+  .record-card,
+  .panel,
+  .support-strip,
+  .contact-panel,
+  .wallet-hero {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .record-main,
+  .record-main > div,
+  .record-side,
+  .transaction-row,
+  .transaction-info {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .record-meta {
+    min-width: 0;
+    gap: 7px 12px;
+    line-height: 1.9;
+  }
+  .record-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .record-actions .btn {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.6;
+  }
+  .tabs {
+    width: 100%;
+    min-width: 0;
+  }
+  .tab {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .transaction-row {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .transaction-info {
+    flex: 1 1 0;
+    overflow-wrap: anywhere;
+  }
+  .transaction-amount {
+    flex: 0 1 42%;
+    min-width: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .footer-wordmark .wordmark-line {
+    gap: 8px;
+  }
+}
+@media screen and (max-width: 380px) {
+  .content { padding-inline: 10px; }
+  .quick-grid,
+  .overview-quick-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .overview-quick-grid > .record-card {
+    padding: 16px;
+  }
+  .hero-content { padding: 22px 14px; }
+  .hero-content h1 { font-size: 19px; }
+  .hugo-site-header {
+    padding-inline: 14px;
+    gap: 12px;
+  }
+  .hugo-site-header .site-header-brand { font-size: 15px; }
+}
