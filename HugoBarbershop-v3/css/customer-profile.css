@@ -1139,7 +1139,7 @@ body {
     margin-left: auto;
     margin-right: 0;
     text-align: right;
-    padding-right: clamp(18px, 2.8vw, 36px);
+    padding-right: clamp(8px, 1.6vw, 22px);
     padding-left: 28px;
   }
 
@@ -1155,11 +1155,13 @@ body {
     background: linear-gradient(
       90deg,
       rgba(23,23,23,0) 0%,
-      rgba(23,23,23,.03) 20%,
-      rgba(23,23,23,.10) 38%,
-      rgba(23,23,23,.24) 55%,
-      rgba(23,23,23,.48) 70%,
-      rgba(23,23,23,.78) 86%,
+      rgba(23,23,23,.015) 24%,
+      rgba(23,23,23,.04) 38%,
+      rgba(23,23,23,.09) 50%,
+      rgba(23,23,23,.17) 62%,
+      rgba(23,23,23,.29) 73%,
+      rgba(23,23,23,.46) 84%,
+      rgba(23,23,23,.68) 93%,
       #171717 100%
     );
   }
