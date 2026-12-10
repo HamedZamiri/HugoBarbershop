@@ -1345,33 +1345,31 @@ body {
   }
   #page-overview .overview-next-art {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 68%;
+    inset: 0;
+    width: 100%;
     min-height: 100%;
     overflow: hidden;
-    background: url("../assets/images/customer-hero.jpg") center 42% / cover no-repeat;
+    background: url("../assets/images/customer-hero.jpg") left center / cover no-repeat;
     -webkit-mask-image: linear-gradient(90deg,
       #000 0%,
-      #000 30%,
-      rgba(0,0,0,.98) 40%,
-      rgba(0,0,0,.92) 52%,
-      rgba(0,0,0,.80) 64%,
-      rgba(0,0,0,.60) 76%,
-      rgba(0,0,0,.36) 88%,
-      rgba(0,0,0,.14) 97%,
+      #000 28%,
+      rgba(0,0,0,.98) 38%,
+      rgba(0,0,0,.90) 48%,
+      rgba(0,0,0,.74) 59%,
+      rgba(0,0,0,.52) 70%,
+      rgba(0,0,0,.30) 81%,
+      rgba(0,0,0,.12) 91%,
       transparent 100%
     );
     mask-image: linear-gradient(90deg,
       #000 0%,
-      #000 30%,
-      rgba(0,0,0,.98) 40%,
-      rgba(0,0,0,.92) 52%,
-      rgba(0,0,0,.80) 64%,
-      rgba(0,0,0,.60) 76%,
-      rgba(0,0,0,.36) 88%,
-      rgba(0,0,0,.14) 97%,
+      #000 28%,
+      rgba(0,0,0,.98) 38%,
+      rgba(0,0,0,.90) 48%,
+      rgba(0,0,0,.74) 59%,
+      rgba(0,0,0,.52) 70%,
+      rgba(0,0,0,.30) 81%,
+      rgba(0,0,0,.12) 91%,
       transparent 100%
     );
   }
