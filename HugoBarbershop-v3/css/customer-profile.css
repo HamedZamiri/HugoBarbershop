@@ -1320,14 +1320,9 @@ body {
     inset: 0 -100% 0 0;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(
-      90deg,
-      rgba(17,17,17,0) 0%,
-      rgba(17,17,17,.10) 38%,
-      rgba(17,17,17,.38) 50%,
-      #111 72%,
-      #111 100%
-    );
+    background:
+      linear-gradient(90deg, transparent 55%, #111 100%),
+      linear-gradient(90deg, rgba(15,15,15,.08) 0%, rgba(15,15,15,.18) 48%, #111 100%);
   }
   #page-overview .hero-panel::before {
     content: none;
