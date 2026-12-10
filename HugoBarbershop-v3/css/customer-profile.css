@@ -98,7 +98,7 @@
   .sidebar .side-nav{display:flex;flex-direction:column;gap:0}
   .sidebar .side-nav .nav-link,
   .sidebar-home-link .nav-link,
-  .sidebar-bottom .nav-link{
+  .logout-link{
     min-height:0;
     padding:15px 0;
     border:0;
@@ -113,7 +113,7 @@
   }
   .sidebar .side-nav .nav-link:hover,
   .sidebar-home-link .nav-link:hover,
-  .sidebar-bottom .nav-link:hover{
+  .logout-link:hover{
     color:#c2c2c2;
     padding-right:7px;
     background:transparent;
@@ -208,18 +208,18 @@
 }
 
 /* Final sidebar actions: logout is visibly destructive; booking is the final menu action. */
-.sidebar-bottom .logout-link {
+.logout-link {
   color: #e06b6b !important;
 }
-.sidebar-bottom .logout-link .nav-icon {
+.logout-link .nav-icon {
   color: #e06b6b !important;
 }
-.sidebar-bottom .logout-link:hover,
-.sidebar-bottom .logout-link:focus-visible {
+.logout-link:hover,
+.logout-link:focus-visible {
   color: #ff8585 !important;
 }
-.sidebar-bottom .logout-link:hover .nav-icon,
-.sidebar-bottom .logout-link:focus-visible .nav-icon {
+.logout-link:hover .nav-icon,
+.logout-link:focus-visible .nav-icon {
   color: #ff8585 !important;
 }
 
@@ -388,7 +388,7 @@
   }
   .sidebar .side-nav .nav-link,
   .sidebar-home-link .nav-link,
-  .sidebar-bottom .nav-link {
+  .logout-link {
     gap: 12px;
   }
 
