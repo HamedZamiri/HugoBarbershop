@@ -1338,3 +1338,9 @@ body {
   }
 }
 
+@media (min-width: 681px) and (max-width: 1100px) {
+  #page-overview .overview-next-art::after {
+    right: -120px;
+    background: linear-gradient(90deg, transparent 30%, #191919 100%);
+  }
+}
