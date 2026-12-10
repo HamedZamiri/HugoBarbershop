@@ -1344,17 +1344,32 @@ body {
   }
   #page-overview .overview-next-art {
     overflow: visible;
+    background: url("../assets/images/customer-hero.jpg") center 42% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(90deg,
+      #000 0%,
+      #000 25%,
+      rgba(0,0,0,.98) 38%,
+      rgba(0,0,0,.90) 50%,
+      rgba(0,0,0,.76) 62%,
+      rgba(0,0,0,.56) 74%,
+      rgba(0,0,0,.32) 86%,
+      rgba(0,0,0,.12) 95%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(90deg,
+      #000 0%,
+      #000 25%,
+      rgba(0,0,0,.98) 38%,
+      rgba(0,0,0,.90) 50%,
+      rgba(0,0,0,.76) 62%,
+      rgba(0,0,0,.56) 74%,
+      rgba(0,0,0,.32) 86%,
+      rgba(0,0,0,.12) 95%,
+      transparent 100%
+    );
   }
   #page-overview .overview-next-art::after {
-    inset: 0 -90px 0 0;
-    z-index: 1;
-    background: linear-gradient(
-      90deg,
-      rgba(25,25,25,0) 45%,
-      rgba(25,25,25,.22) 68%,
-      rgba(25,25,25,.72) 88%,
-      #191919 100%
-    );
+    content: none;
   }
   #page-overview .overview-next-art span {
     position: absolute;
