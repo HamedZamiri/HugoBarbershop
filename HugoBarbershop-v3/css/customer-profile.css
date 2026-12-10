@@ -1263,3 +1263,36 @@ body {
     z-index: 2;
   }
 }
+
+
+/* Final desktop hero fade: fade the photo itself across and past its right edge.
+   The mobile hero remains unchanged. */
+@media (min-width: 681px) {
+  #page-overview .hero-image {
+    overflow: visible;
+    z-index: 0;
+  }
+  #page-overview .hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0 -85% 0 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(17,17,17,0) 0%,
+      rgba(17,17,17,.025) 25%,
+      rgba(17,17,17,.10) 43%,
+      rgba(17,17,17,.28) 58%,
+      rgba(17,17,17,.58) 72%,
+      rgba(17,17,17,.84) 87%,
+      #111 100%
+    );
+  }
+  #page-overview .hero-panel::before {
+    content: none;
+  }
+  #page-overview .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+}
