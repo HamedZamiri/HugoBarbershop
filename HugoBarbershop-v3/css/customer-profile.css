@@ -1226,3 +1226,40 @@ body {
 @media (max-width: 380px) {
   #page-overview .hero-image { width: 49% !important; }
 }
+
+
+/* Desktop hero fade: use a panel-level overlay so the fade continues
+   beyond the photo edge and blends into the black panel. Mobile is untouched. */
+@media (min-width: 681px) {
+  #page-overview .hero-panel {
+    position: relative;
+    isolation: isolate;
+  }
+  #page-overview .hero-image {
+    z-index: 0;
+    overflow: hidden;
+  }
+  #page-overview .hero-image::after {
+    content: none;
+  }
+  #page-overview .hero-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(17,17,17,0) 34%,
+      rgba(17,17,17,.06) 42%,
+      rgba(17,17,17,.24) 51%,
+      rgba(17,17,17,.58) 60%,
+      rgba(17,17,17,.86) 66%,
+      #111 72%
+    );
+  }
+  #page-overview .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+}
