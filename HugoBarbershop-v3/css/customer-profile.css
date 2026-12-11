@@ -1339,3 +1339,12 @@ body {
     background: linear-gradient(90deg, transparent 30%, #191919 100%);
   }
 }
+
+
+/* Mobile menu order: booking CTA is the final option; desktop order stays unchanged. */
+@media (max-width: 760px) {
+  .sidebar .side-nav { display: contents; }
+  .sidebar-home-link { order: 1; }
+  .sidebar > .logout-link { order: 2; }
+  .sidebar .booking-menu-cta { order: 3; }
+}
