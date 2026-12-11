@@ -261,22 +261,21 @@
   .booking-menu-cta { transition: none; }
 }
 
-/* Main-site footer wordmark: original Framer structure and typography. */
-.footer-wordmark,
-.framer-1iyu3k6 {
+/* Footer wordmark — reproduce the original main-site Framer wordmark styles. */
+.hugo-site-footer .framer-1iyu3k6 {
+  display: block;
   white-space: pre;
   flex: none;
   width: 100%;
   height: auto;
   position: relative;
-  display: block;
   overflow: visible;
 }
-.footer-wordmark .framer-fit-text {
+.hugo-site-footer .framer-fit-text {
   overflow: visible;
   transform-origin: center center;
 }
-.footer-wordmark [data-hugo-inline-style="hugo-inline-262"] {
+.hugo-site-footer [data-hugo-inline-style="hugo-inline-262"] {
   --font-selector: RlM7U3dpdHplci1ib2xk;
   --framer-font-family: "Switzer";
   --framer-font-open-type-features: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
@@ -292,9 +291,11 @@
   --framer-text-stroke-color: initial;
   --framer-text-stroke-width: initial;
   --framer-text-transform: uppercase;
+  width: 100%;
   margin: 0;
+  padding: 0;
 }
-.footer-wordmark [data-hugo-inline-style="hugo-inline-263"] {
+.hugo-site-footer [data-hugo-inline-style="hugo-inline-263"] {
   --font-selector: RlM7U3dpdHplci1ib2xk;
   --framer-font-family: "Switzer";
   --framer-font-size: 160px;
@@ -305,7 +306,10 @@
   --framer-text-color: rgb(58, 58, 58);
   --framer-text-transform: uppercase;
 }
-
+.hugo-site-footer .framer-fit-text .framer-text {
+  white-space: nowrap;
+  white-space-collapse: preserve;
+}
 .footer-socials { display: flex; align-items: center; gap: 9px; }
 .footer-socials a {
   width: 34px;
