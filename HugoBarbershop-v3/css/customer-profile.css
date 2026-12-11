@@ -261,30 +261,49 @@
   .booking-menu-cta { transition: none; }
 }
 
-/* Single-line SVG footer wordmark, matching the main site's wordmark proportions. */
-.footer-wordmark {
-  display: block;
+/* Main-site footer wordmark: original Framer structure and typography. */
+.footer-wordmark,
+.framer-1iyu3k6 {
+  white-space: pre;
+  flex: none;
   width: 100%;
-  max-width: 1128px;
   height: auto;
-  aspect-ratio: 1128.4 / 160;
-  margin: 10px auto 22px;
+  position: relative;
+  display: block;
   overflow: visible;
 }
-.footer-wordmark-fit { overflow: visible; }
-.footer-wordmark-text {
-  width: 100%;
+.footer-wordmark .framer-fit-text {
+  overflow: visible;
+  transform-origin: center center;
+}
+.footer-wordmark [data-hugo-inline-style="hugo-inline-262"] {
+  --font-selector: RlM7U3dpdHplci1ib2xk;
+  --framer-font-family: "Switzer";
+  --framer-font-open-type-features: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  --framer-font-size: 160px;
+  --framer-font-style: normal;
+  --framer-font-variation-axes: normal;
+  --framer-font-weight: 700;
+  --framer-letter-spacing: -0.04em;
+  --framer-line-height: 1em;
+  --framer-text-alignment: center;
+  --framer-text-color: rgb(58, 58, 58);
+  --framer-text-decoration: none;
+  --framer-text-stroke-color: initial;
+  --framer-text-stroke-width: initial;
+  --framer-text-transform: uppercase;
   margin: 0;
-  color: #3a3a3a;
-  font-family: "Switzer", sans-serif;
-  font-size: 160px;
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: -.04em;
-  line-height: 1em;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: pre;
+}
+.footer-wordmark [data-hugo-inline-style="hugo-inline-263"] {
+  --font-selector: RlM7U3dpdHplci1ib2xk;
+  --framer-font-family: "Switzer";
+  --framer-font-size: 160px;
+  --framer-font-style: normal;
+  --framer-font-variation-axes: normal;
+  --framer-font-weight: 700;
+  --framer-letter-spacing: -0.04em;
+  --framer-text-color: rgb(58, 58, 58);
+  --framer-text-transform: uppercase;
 }
 
 .footer-socials { display: flex; align-items: center; gap: 9px; }
