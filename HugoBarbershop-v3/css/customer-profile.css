@@ -261,7 +261,7 @@
   .booking-menu-cta { transition: none; }
 }
 
-/* Footer wordmark — match the oversized, left-to-right crop used by the main site's wordmark. */
+/* Footer wordmark — preserve the original line box while matching the main site's taller letterforms. */
 .hugo-site-footer .framer-1iyu3k6 {
   display: block;
   flex: none;
@@ -277,7 +277,7 @@
   height: 100%;
   overflow: visible;
   transform: none;
-  transform-origin: center center;
+  transform-origin: top left;
 }
 .hugo-site-footer .framer-1iyu3k6 p[data-hugo-inline-style="hugo-inline-262"] {
   display: block;
@@ -291,11 +291,13 @@
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1em;
-  text-align: center;
+  text-align: left;
   text-transform: uppercase;
   white-space: pre;
   font-kerning: normal;
   font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
+  transform: scaleY(1.4);
+  transform-origin: top left;
 }
 .hugo-site-footer .framer-1iyu3k6 span[data-hugo-inline-style="hugo-inline-263"] {
   color: rgb(58, 58, 58);
@@ -306,15 +308,6 @@
   letter-spacing: -0.04em;
   line-height: 1em;
   text-transform: uppercase;
-}
-@media (min-width: 761px) {
-  .hugo-site-footer .framer-1iyu3k6 p[data-hugo-inline-style="hugo-inline-262"],
-  .hugo-site-footer .framer-1iyu3k6 span[data-hugo-inline-style="hugo-inline-263"] {
-    font-size: 224px;
-  }
-  .hugo-site-footer .framer-1iyu3k6 p[data-hugo-inline-style="hugo-inline-262"] {
-    text-align: left;
-  }
 }
 .footer-socials { display: flex; align-items: center; gap: 9px; }
 .footer-socials a {
