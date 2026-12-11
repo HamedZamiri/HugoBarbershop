@@ -261,7 +261,7 @@
   .booking-menu-cta { transition: none; }
 }
 
-/* Footer wordmark — use the same rendered typography as the main site's Framer wordmark. */
+/* Footer wordmark — match the oversized, left-to-right crop used by the main site's wordmark. */
 .hugo-site-footer .framer-1iyu3k6 {
   display: block;
   flex: none;
@@ -286,12 +286,12 @@
   padding: 0;
   color: rgb(58, 58, 58);
   font-family: "Switzer", sans-serif;
-  font-size: 160px;
+  font-size: 224px;
   font-style: normal;
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1em;
-  text-align: center;
+  text-align: left;
   text-transform: uppercase;
   white-space: pre;
   font-kerning: normal;
@@ -300,7 +300,7 @@
 .hugo-site-footer .framer-1iyu3k6 span[data-hugo-inline-style="hugo-inline-263"] {
   color: rgb(58, 58, 58);
   font-family: "Switzer", sans-serif;
-  font-size: 160px;
+  font-size: 224px;
   font-style: normal;
   font-weight: 700;
   letter-spacing: -0.04em;
