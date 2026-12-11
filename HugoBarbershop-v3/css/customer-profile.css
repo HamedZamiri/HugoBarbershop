@@ -271,6 +271,21 @@
   margin: 10px auto 22px;
   overflow: visible;
 }
+.footer-wordmark-fit { overflow: visible; }
+.footer-wordmark-text {
+  width: 100%;
+  margin: 0;
+  color: #3a3a3a;
+  font-family: "Switzer", sans-serif;
+  font-size: 160px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: pre;
+}
 
 .footer-socials { display: flex; align-items: center; gap: 9px; }
 .footer-socials a {
