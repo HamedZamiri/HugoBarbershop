@@ -261,54 +261,51 @@
   .booking-menu-cta { transition: none; }
 }
 
-/* Footer wordmark — reproduce the original main-site Framer wordmark styles. */
+/* Footer wordmark — use the same rendered typography as the main site's Framer wordmark. */
 .hugo-site-footer .framer-1iyu3k6 {
   display: block;
-  white-space: pre;
   flex: none;
   width: 100%;
   height: auto;
   position: relative;
   overflow: visible;
+  white-space: pre;
 }
-.hugo-site-footer .framer-fit-text {
+.hugo-site-footer .framer-1iyu3k6 .framer-fit-text {
+  display: block;
+  width: 100%;
+  height: 100%;
   overflow: visible;
+  transform: none;
   transform-origin: center center;
 }
-.hugo-site-footer [data-hugo-inline-style="hugo-inline-262"] {
-  --font-selector: RlM7U3dpdHplci1ib2xk;
-  --framer-font-family: "Switzer";
-  --framer-font-open-type-features: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
-  --framer-font-size: 160px;
-  --framer-font-style: normal;
-  --framer-font-variation-axes: normal;
-  --framer-font-weight: 700;
-  --framer-letter-spacing: -0.04em;
-  --framer-line-height: 1em;
-  --framer-text-alignment: center;
-  --framer-text-color: rgb(58, 58, 58);
-  --framer-text-decoration: none;
-  --framer-text-stroke-color: initial;
-  --framer-text-stroke-width: initial;
-  --framer-text-transform: uppercase;
+.hugo-site-footer .framer-1iyu3k6 p[data-hugo-inline-style="hugo-inline-262"] {
+  display: block;
   width: 100%;
   margin: 0;
   padding: 0;
+  color: rgb(58, 58, 58);
+  font-family: "Switzer", sans-serif;
+  font-size: 160px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: pre;
+  font-kerning: normal;
+  font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
 }
-.hugo-site-footer [data-hugo-inline-style="hugo-inline-263"] {
-  --font-selector: RlM7U3dpdHplci1ib2xk;
-  --framer-font-family: "Switzer";
-  --framer-font-size: 160px;
-  --framer-font-style: normal;
-  --framer-font-variation-axes: normal;
-  --framer-font-weight: 700;
-  --framer-letter-spacing: -0.04em;
-  --framer-text-color: rgb(58, 58, 58);
-  --framer-text-transform: uppercase;
-}
-.hugo-site-footer .framer-fit-text .framer-text {
-  white-space: nowrap;
-  white-space-collapse: preserve;
+.hugo-site-footer .framer-1iyu3k6 span[data-hugo-inline-style="hugo-inline-263"] {
+  color: rgb(58, 58, 58);
+  font-family: "Switzer", sans-serif;
+  font-size: 160px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1em;
+  text-transform: uppercase;
 }
 .footer-socials { display: flex; align-items: center; gap: 9px; }
 .footer-socials a {
