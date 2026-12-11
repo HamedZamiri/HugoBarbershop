@@ -286,12 +286,12 @@
   padding: 0;
   color: rgb(58, 58, 58);
   font-family: "Switzer", sans-serif;
-  font-size: 224px;
+  font-size: 160px;
   font-style: normal;
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1em;
-  text-align: left;
+  text-align: center;
   text-transform: uppercase;
   white-space: pre;
   font-kerning: normal;
@@ -300,12 +300,21 @@
 .hugo-site-footer .framer-1iyu3k6 span[data-hugo-inline-style="hugo-inline-263"] {
   color: rgb(58, 58, 58);
   font-family: "Switzer", sans-serif;
-  font-size: 224px;
+  font-size: 160px;
   font-style: normal;
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1em;
   text-transform: uppercase;
+}
+@media (min-width: 761px) {
+  .hugo-site-footer .framer-1iyu3k6 p[data-hugo-inline-style="hugo-inline-262"],
+  .hugo-site-footer .framer-1iyu3k6 span[data-hugo-inline-style="hugo-inline-263"] {
+    font-size: 224px;
+  }
+  .hugo-site-footer .framer-1iyu3k6 p[data-hugo-inline-style="hugo-inline-262"] {
+    text-align: left;
+  }
 }
 .footer-socials { display: flex; align-items: center; gap: 9px; }
 .footer-socials a {
