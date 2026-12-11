@@ -261,30 +261,16 @@
   .booking-menu-cta { transition: none; }
 }
 
-/* Two-line footer wordmark with matching line widths. */
+/* Single-line SVG footer wordmark, matching the main site's wordmark proportions. */
 .footer-wordmark {
+  display: block;
   width: 100%;
   max-width: 1128px;
-  margin-inline: auto;
-  overflow: hidden;
-  padding: 10px 0 22px;
-  color: #3a3a3a;
-  text-align: center;
-  font-family: "Switzer", sans-serif;
-  font-size: clamp(42px, 13.5vw, 160px);
-  font-weight: 700;
-  letter-spacing: -.04em;
-  line-height: .88;
+  height: auto;
+  aspect-ratio: 1128.4 / 160;
+  margin: 10px auto 22px;
+  overflow: visible;
 }
-.footer-wordmark .wordmark-line {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  white-space: nowrap;
-}
-.footer-wordmark .wordmark-hugo { margin-bottom: .04em; }
-.footer-wordmark .wordmark-line > span { display: block; flex: 0 0 auto; }
 
 .footer-socials { display: flex; align-items: center; gap: 9px; }
 .footer-socials a {
@@ -306,10 +292,7 @@
 }
 .footer-socials svg { width: 16px; height: 16px; display: block; }
 @media (max-width: 760px) {
-  .footer-wordmark {
-    padding: 8px 0 18px;
-    font-size: clamp(38px, 12.5vw, 72px);
-  }
+  .footer-wordmark { margin: 8px auto 18px; }
   .footer-bottom { gap: 13px; }
   .footer-socials { order: 2; }
 }
@@ -600,9 +583,6 @@ body {
     text-align: left;
     white-space: normal;
     overflow-wrap: anywhere;
-  }
-  .footer-wordmark .wordmark-line {
-    gap: 8px;
   }
 }
 @media screen and (max-width: 380px) {
